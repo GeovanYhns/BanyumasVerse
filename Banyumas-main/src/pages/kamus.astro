@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import KamusSearch from '../components/KamusSearch.astro';
+---
+
+<Layout
+  title="Kamus Mini Ngapak – Banyumas Verse"
+  description="Belajar kosakata dialek Ngapak Banyumasan sehari-hari lewat tampilan buku interaktif bernuansa jarit dan budaya Banyumas."
+>
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+    <!-- Centered Spotlight Header (Mobile & Desktop) -->
+    <div class="kamus-spotlight-header relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-sandstone bg-surface px-5 pt-8 pb-9 text-center shadow-sm sm:px-10 sm:pt-10 sm:pb-11">
+      <!-- Top Jarit Banyumas Ornamental Strip -->
+      <div class="jarit-ribbon pointer-events-none absolute inset-x-0 top-0 h-3 opacity-85" aria-hidden="true"></div>
+      <!-- Bottom Jarit Banyumas Ornamental Strip -->
+      <div class="jarit-ribbon pointer-events-none absolute inset-x-0 bottom-0 h-3 opacity-85" aria-hidden="true"></div>
+
+      <!-- Subtle Spotlight Glow -->
+      <div
+        class="pointer-events-none absolute top-6 left-1/2 h-44 w-44 -translate-x-1/2 rounded-full bg-tertiary/20 blur-2xl sm:h-52 sm:w-52"
+        aria-hidden="true"
+      ></div>
+
+      <!-- New Chibi Pose Centered -->
+      <div class="relative mx-auto flex flex-col items-center">
+        <div class="relative rounded-full border-2 border-tertiary/50 bg-[#FAF7F2] p-1.5 shadow-md">
+          <img
+            src="/si-banyu-pujangga.jpg"
+            alt="Si Banyu berdiri ramah memegang kitab pustaka dialek Ngapak Banyumas"
+            width="220"
+            height="220"
+            loading="eager"
+            class="h-28 w-28 rounded-full object-cover mix-blend-multiply sm:h-36 sm:w-36"
+          />
+        </div>
+
+        <span class="mt-4 inline-flex items-center gap-2 rounded-full border border-tertiary/40 bg-tertiary/15 px-3.5 py-1 text-[11px] font-bold tracking-widest text-secondary uppercase">
+          <span>✦</span>
+          <span>Fitur Unggulan • Pustaka Banyumas</span>
+          <span>✦</span>
+        </span>
+
+        <h1 class="mt-3 font-display text-3xl font-bold text-primary sm:text-5xl">
+          Kamus Mini Dialek Ngapak
+        </h1>
+
+        <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-river-stone sm:text-lg">
+          Pelajari kosakata Banyumasan yang <em>semanak</em> dan <em>cablaka</em>. Geser lembaran
+          buku di bawah ini untuk menyelami makna kata dari lereng Slamet hingga tepian Serayu.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 sm:mt-12">
+      <h2 class="mb-6 text-center font-display text-2xl font-bold text-charcoal sm:text-3xl">
+        Daftar Kosakata Ngapak
+      </h2>
+      <KamusSearch />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .jarit-ribbon {
+    background-color: #1b4332;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='12' viewBox='0 0 40 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6 L10 0 L20 6 L30 0 L40 6 L30 12 L20 6 L10 12 Z' fill='%23d4a373' fill-opacity='0.72'/%3E%3Ccircle cx='10' cy='6' r='1.5' fill='%23faf7f2'/%3E%3Ccircle cx='30' cy='6' r='1.5' fill='%23faf7f2'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 40px 12px;
+  }
+</style>

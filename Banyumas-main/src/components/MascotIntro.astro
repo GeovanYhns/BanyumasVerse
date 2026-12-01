@@ -1,0 +1,25 @@
+---
+interface Props {
+  pose: 'salam' | 'kamus' | 'peta';
+}
+
+const { pose } = Astro.props;
+const descriptions = {
+  salam: 'Si Banyu melambaikan tangan sambil membawa kuda ebeg.',
+  kamus: 'Si Banyu duduk bersila sambil membaca kamus.',
+  peta: 'Si Banyu memegang peta dan menunjuk arah perjalanan.',
+};
+---
+
+<div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 lg:gap-x-8">
+  <div class="self-end lg:self-auto lg:row-start-1 lg:col-start-1"><slot name="title" /></div>
+  <img
+    src={`/si-banyu-${pose}.webp`}
+    alt={descriptions[pose]}
+    width="520"
+    height="520"
+    loading={pose === 'salam' ? 'lazy' : 'eager'}
+    class="col-start-2 row-start-1 w-20 object-contain lg:row-span-2 lg:w-48 print:hidden"
+  />
+  <div class="col-span-2 max-w-3xl lg:col-span-1 lg:col-start-1 lg:row-start-2 lg:self-start"><slot /></div>
+</div>

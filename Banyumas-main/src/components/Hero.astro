@@ -1,0 +1,132 @@
+---
+---
+
+<section
+  id="hero-section"
+  class="relative overflow-hidden bg-[#143829] text-rice-paper"
+>
+  <!-- Layer 0 (Deep Background): Vibrant Panoramic Gunung Slamet, Kota, Mobil & Sawah -->
+  <div
+    id="hero-bg-parallax"
+    class="pointer-events-none absolute -inset-y-10 inset-x-0 z-0 overflow-hidden"
+    aria-hidden="true"
+  >
+    <img
+      src="/images/wisata/hero-bg-purwokerto.webp"
+      alt=""
+      class="h-full w-full object-cover object-center opacity-75 saturate-125 contrast-105 scale-105"
+    />
+    <!-- Rich Emerald & Warm Sunset Silhouette Gradient Overlay -->
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#143829]/70 via-[#143829]/25 to-[#143829]/95"
+    ></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(212,175,55,0.18)_0%,rgba(20,56,41,0.35)_55%,rgba(20,56,41,0.9)_100%)]"
+    ></div>
+  </div>
+
+  <div
+    id="hero-3d-stage"
+    class="relative mx-auto max-w-6xl px-4 py-9 text-center lg:px-8 lg:py-14 [perspective:1200px]"
+  >
+    <div class="relative z-10 select-none">
+      <h1
+        id="hero-3d-title"
+        class="font-display text-[clamp(2rem,9.8vw,7.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#D4AF37] uppercase transition-transform duration-300 ease-out [text-shadow:0_2px_3px_rgba(0,0,0,0.4)] lg:[text-shadow:0_2px_0_#8c5332,0_5px_0_#59341e,0_10px_0_#0c241a,0_20px_34px_rgba(0,0,0,0.55)]"
+      >
+        Banyumas Verse
+      </h1>
+
+        <div class="mt-3 flex justify-center">
+        <p class="max-w-[48ch] text-balance text-xs font-semibold leading-relaxed tracking-[0.14em] text-rice-paper uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+          Dirangkum untuk para penjelajah, pecinta budaya &amp; pemburu rasa otentik.
+        </p>
+      </div>
+    </div>
+
+    <div class="relative z-20 mx-auto mt-7 grid max-w-3xl justify-items-center gap-6 lg:mt-10 lg:gap-8">
+        <div class="flex w-full flex-col items-center gap-5">
+        <div class="drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]">
+          <p class="text-balance font-display text-2xl font-bold leading-[1.1] tracking-tight text-[#D4AF37] uppercase lg:text-4xl">
+            Dari Lereng Slamet Sampai Serayu
+          </p>
+          <p class="mx-auto mt-3 max-w-[48ch] text-pretty text-base leading-relaxed text-rice-paper/95">
+            <em>Sugeng rawuh, sedulur!</em> Temukan kehangatan watak <em>cablaka</em>, seni rakyat
+            yang membumi, dan kuliner otentik Kabupaten Banyumas.
+          </p>
+        </div>
+
+        <div class="flex w-full flex-wrap justify-center gap-2 lg:gap-3">
+          <a
+            href="/wisata"
+            class="inline-flex min-h-[46px] items-center justify-center gap-1 lg:gap-2 rounded-full bg-[#D4AF37] px-3 lg:px-6 py-2.5 text-sm font-bold text-[#143829] transition-colors hover:bg-[#e5c158]"
+          >
+            <span>Peta & Wisata</span>
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href="/itinerary"
+            class="inline-flex min-h-[46px] items-center justify-center gap-1 lg:gap-2 rounded-full border border-rice-paper/35 bg-[#143829]/75 px-3 lg:px-5 py-2.5 text-sm font-semibold text-rice-paper backdrop-blur-xs transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
+          >
+            <span>Susun Itinerary</span>
+          </a>
+        </div>
+      </div>
+
+        <div class="border-t border-rice-paper/30 px-2 pt-4 drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]">
+        <div>
+          <p class="text-balance font-display text-2xl font-bold leading-[1.1] tracking-tight text-[#D4AF37] uppercase lg:text-4xl">
+            Budaya Bercerita
+          </p>
+          <p class="mt-2.5 text-xs font-medium tracking-wider text-rice-paper/90 uppercase">
+            8 Warisan Budaya • 6 Kuliner • 8 Destinasi
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const stage = document.getElementById('hero-3d-stage');
+  const title = document.getElementById('hero-3d-title');
+  const bgParallax = document.getElementById('hero-bg-parallax');
+  const heroSection = document.getElementById('hero-section');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+    if (bgParallax && heroSection) {
+      gsap.to(bgParallax, {
+        y: 36,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroSection,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    }
+
+    if (stage && title && window.matchMedia('(pointer: fine)').matches) {
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        title.style.transform = `translate3d(${-x * 12}px, ${-y * 7}px, 0)`;
+      });
+
+      stage.addEventListener('mouseleave', () => {
+        title.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }
+  }
+</script>

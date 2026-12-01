@@ -1,0 +1,397 @@
+---
+import kamusData from '../data/kamus.json';
+---
+
+<div id="kamus-book-wrapper">
+  <div class="kamus-book-backdrop relative overflow-hidden rounded-3xl bg-primary px-4 py-9 shadow-xl sm:px-10 sm:py-12">
+    <!-- Corak Jarit Banyumas top & bottom border ribbons -->
+    <div class="kamus-jarit-border pointer-events-none absolute inset-x-0 top-0 h-2.5 opacity-80" aria-hidden="true"></div>
+    <div class="kamus-jarit-border pointer-events-none absolute inset-x-0 bottom-0 h-2.5 opacity-80" aria-hidden="true"></div>
+
+    <!-- Batik Banyumas subtle pattern overlay -->
+    <div class="kamus-batik-pattern pointer-events-none absolute inset-0 opacity-[0.11]" aria-hidden="true"></div>
+
+    <!-- Subtle Banyumas header badge -->
+    <div class="relative z-10 mb-5 flex items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-tertiary/90 uppercase">
+      <span class="h-px w-8 bg-tertiary/40" aria-hidden="true"></span>
+      <span>Serat Basa Banyumasan • Slamet – Serayu</span>
+      <span class="h-px w-8 bg-tertiary/40" aria-hidden="true"></span>
+    </div>
+
+    <!-- Subtle decorative corner ornaments -->
+    <div class="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
+      <svg class="absolute top-5 left-6 h-8 w-8 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2L14 9L21 11L14 13L12 20L10 13L3 11L10 9L12 2Z" />
+      </svg>
+      <svg class="absolute right-8 bottom-8 h-6 w-6 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2L14 9L21 11L14 13L12 20L10 13L3 11L10 9L12 2Z" />
+      </svg>
+    </div>
+
+    <!-- Book Cover Frame + Layered Paper Pages -->
+    <div class="relative mx-auto max-w-2xl">
+      <!-- Prev Button -->
+      <button
+        type="button"
+        id="book-prev-btn"
+        aria-label="Halaman sebelumnya"
+        class="absolute top-1/2 -left-2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-sandstone bg-surface text-primary shadow-md transition-all hover:scale-105 hover:border-primary disabled:opacity-35 disabled:hover:scale-100 cursor-pointer sm:-left-5 sm:h-11 sm:w-11"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <!-- Next Button -->
+      <button
+        type="button"
+        id="book-next-btn"
+        aria-label="Halaman berikutnya"
+        class="absolute top-1/2 -right-2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-sandstone bg-surface text-primary shadow-md transition-all hover:scale-105 hover:border-primary disabled:opacity-35 disabled:hover:scale-100 cursor-pointer sm:-right-5 sm:h-11 sm:w-11"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Book Cover & Stacked Paper Effect -->
+      <div class="kamus-book-cover relative rounded-2xl bg-[#133124] p-2.5 shadow-2xl sm:p-3.5 [perspective:1200px]">
+        <!-- Underlying stacked paper layers -->
+        <div class="pointer-events-none absolute inset-x-4 top-3.5 bottom-1.5 rounded-xl bg-[#EDE4D3] opacity-90 sm:inset-x-5 sm:top-4.5 sm:bottom-2" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-3 top-3 bottom-2 rounded-xl bg-[#F5EFE2] opacity-95 sm:inset-x-4 sm:top-4 sm:bottom-2.5" aria-hidden="true"></div>
+
+        <!-- Active Paper Page with Folded Corner -->
+        <div
+          id="book-page-stage"
+          class="kamus-book-page relative z-10 flex min-h-[380px] cursor-grab select-none touch-pan-y flex-col items-center justify-between overflow-hidden rounded-xl bg-[#FDF9F0] px-6 py-8 text-center active:cursor-grabbing sm:min-h-[420px] sm:px-12 sm:py-11"
+          tabindex="0"
+          aria-live="polite"
+        >
+          <!-- Subtle vertical book spine crease on left -->
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#1B4332]/12 via-[#1B4332]/4 to-transparent" aria-hidden="true"></div>
+
+          <!-- Top Chapter/Page Label -->
+          <div class="flex items-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-river-stone uppercase">
+            <span class="h-px w-6 bg-sandstone" aria-hidden="true"></span>
+            <span id="book-chapter-label">KOSAKATA 1</span>
+            <span class="h-px w-6 bg-sandstone" aria-hidden="true"></span>
+          </div>
+
+          <!-- Main Word Content -->
+          <div id="book-page-content" class="my-auto w-full max-w-lg py-6 transition-all duration-300">
+            <h3 id="book-word" class="font-display text-3xl font-bold text-charcoal sm:text-5xl">
+              {kamusData[0]?.kata}
+            </h3>
+
+            <p id="book-meta" class="mt-2.5 text-xs tracking-wide text-river-stone italic sm:text-sm">
+              /{kamusData[0]?.pelafalan}/ • {kamusData[0]?.kelasKata} • <span class="capitalize">{kamusData[0]?.tingkat}</span>
+            </p>
+
+            <p id="book-meaning" class="mt-5 font-display text-lg font-semibold text-primary sm:text-2xl">
+              “{kamusData[0]?.arti}”
+            </p>
+
+            <div class="mx-auto mt-6 max-w-md border-t border-sandstone/70 pt-5 text-sm leading-relaxed text-charcoal/90 sm:text-base">
+              <p id="book-example-ngapak" class="font-medium italic">
+                “{kamusData[0]?.contohNgapak}”
+              </p>
+              <p id="book-example-indo" class="mt-1.5 text-xs text-river-stone sm:text-sm">
+                {kamusData[0]?.contohIndo}
+              </p>
+            </div>
+          </div>
+
+          <!-- Bottom Page Ornament & Slamet–Serayu Watermark -->
+          <div class="relative z-10 flex flex-col items-center gap-1.5 text-xs text-secondary" aria-hidden="true">
+            <svg class="h-5 w-28 text-primary/20" viewBox="0 0 160 28" fill="none">
+              <path d="M10 22 L42 6 L66 19 L92 10 L118 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4 25 Q 45 20, 80 24 T 156 23" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+            <span>❖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Dots & Counter -->
+    <div class="mt-5 flex flex-col items-center gap-2">
+      <div id="book-dots" class="flex flex-wrap items-center justify-center gap-1.5 px-4"></div>
+      <p id="book-page-counter" class="text-[11px] font-medium tracking-wider text-surface/80">
+        Halaman 1 dari {kamusData.length}
+      </p>
+    </div>
+  </div>
+
+  <script type="application/json" id="kamus-json-data" set:html={JSON.stringify(kamusData)}></script>
+</div>
+
+<style>
+  .kamus-jarit-border {
+    background-color: #133124;
+    background-image: url("data:image/svg+xml,%3Csvg width='36' height='10' viewBox='0 0 36 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 5 L9 0 L18 5 L27 0 L36 5 L27 10 L18 5 L9 10 Z' fill='%23d4a373' fill-opacity='0.75'/%3E%3Ccircle cx='9' cy='5' r='1.3' fill='%23fdf9f0'/%3E%3Ccircle cx='27' cy='5' r='1.3' fill='%23fdf9f0'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 36px 10px;
+  }
+
+  .kamus-batik-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4a373' stroke-width='1'%3E%3Ccircle cx='28' cy='28' r='12'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3Cpath d='M28 4v12M28 40v12M4 28h12M40 28h12'/%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='56' cy='0' r='12'/%3E%3Ccircle cx='0' cy='56' r='12'/%3E%3Ccircle cx='56' cy='56' r='12'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .kamus-book-cover {
+    border: 1px solid rgba(212, 163, 115, 0.35);
+  }
+
+  .kamus-book-page {
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    will-change: transform;
+    box-shadow:
+      inset 14px 0 22px -16px rgba(27, 67, 50, 0.22),
+      inset -10px 0 18px -16px rgba(27, 67, 50, 0.14),
+      0 10px 25px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Folded paper corner (dog-ear) on bottom-right */
+  .kamus-book-page::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #e5dac3 0%, #f4ecdc 48%, rgba(27, 67, 50, 0.14) 50%, #133124 51%);
+    border-top-left-radius: 6px;
+    box-shadow: -3px -3px 8px rgba(27, 67, 50, 0.12);
+    pointer-events: none;
+    transition: width 220ms ease, height 220ms ease;
+  }
+
+  .kamus-book-page:hover::after {
+    width: 40px;
+    height: 40px;
+  }
+
+  .kamus-book-page.is-dragging {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .book-slide-next {
+      transform-origin: left center;
+      animation: bookSlideNext 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-slide-prev {
+      transform-origin: right center;
+      animation: bookSlidePrev 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @keyframes bookSlideNext {
+    from {
+      opacity: 0.25;
+      transform: perspective(1200px) translateX(34px) rotateY(-12deg) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: perspective(1200px) translateX(0) rotateY(0deg) scale(1);
+    }
+  }
+
+  @keyframes bookSlidePrev {
+    from {
+      opacity: 0.25;
+      transform: perspective(1200px) translateX(-34px) rotateY(12deg) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: perspective(1200px) translateX(0) rotateY(0deg) scale(1);
+    }
+  }
+</style>
+
+<script>
+  interface KamusEntry {
+    id: number;
+    kata: string;
+    pelafalan: string;
+    arti: string;
+    kelasKata: string;
+    contohNgapak: string;
+    contohIndo: string;
+    tingkat: string;
+  }
+
+  const dataScript = document.getElementById('kamus-json-data');
+  const entries: KamusEntry[] = dataScript ? JSON.parse(dataScript.textContent || '[]') : [];
+
+  const bookStage = document.getElementById('book-page-stage');
+  const bookContent = document.getElementById('book-page-content');
+  const bookChapter = document.getElementById('book-chapter-label');
+  const bookWord = document.getElementById('book-word');
+  const bookMeta = document.getElementById('book-meta');
+  const bookMeaning = document.getElementById('book-meaning');
+  const bookExampleNgapak = document.getElementById('book-example-ngapak');
+  const bookExampleIndo = document.getElementById('book-example-indo');
+  const bookPrevBtn = document.getElementById('book-prev-btn') as HTMLButtonElement | null;
+  const bookNextBtn = document.getElementById('book-next-btn') as HTMLButtonElement | null;
+  const bookDotsEl = document.getElementById('book-dots');
+  const bookCounterEl = document.getElementById('book-page-counter');
+
+  let currentPage = 0;
+
+  function renderDots() {
+    if (!bookDotsEl) return;
+    bookDotsEl.innerHTML = '';
+
+    const total = entries.length;
+    if (total <= 1) return;
+
+    const maxDots = 12;
+    const step = total > maxDots ? Math.ceil(total / maxDots) : 1;
+
+    for (let i = 0; i < total; i += step) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      const isActive = currentPage >= i && currentPage < Math.min(total, i + step);
+      dot.setAttribute('aria-label', `Buka halaman ${i + 1}`);
+      dot.className = isActive
+        ? 'h-2 w-5 rounded-full bg-surface transition-all cursor-pointer'
+        : 'h-2 w-2 rounded-full bg-surface/40 hover:bg-surface/75 transition-all cursor-pointer';
+      dot.addEventListener('click', () => {
+        const dir = i > currentPage ? 'next' : 'prev';
+        currentPage = i;
+        renderBookPage(dir);
+      });
+      bookDotsEl.appendChild(dot);
+    }
+  }
+
+  function renderBookPage(direction?: 'next' | 'prev') {
+    const total = entries.length;
+    if (total === 0) return;
+
+    currentPage = Math.max(0, Math.min(currentPage, total - 1));
+    const entry = entries[currentPage];
+
+    if (bookChapter) bookChapter.textContent = `KOSAKATA ${currentPage + 1}`;
+    if (bookWord) bookWord.textContent = entry.kata;
+    if (bookMeta) {
+      bookMeta.innerHTML = `/${entry.pelafalan}/ • ${entry.kelasKata} • <span class="capitalize">${entry.tingkat}</span>`;
+    }
+    if (bookMeaning) bookMeaning.textContent = `“${entry.arti}”`;
+    if (bookExampleNgapak) bookExampleNgapak.textContent = `“${entry.contohNgapak}”`;
+    if (bookExampleIndo) bookExampleIndo.textContent = entry.contohIndo;
+    if (bookCounterEl) bookCounterEl.textContent = `Halaman ${currentPage + 1} dari ${total}`;
+
+    if (bookPrevBtn) bookPrevBtn.disabled = currentPage === 0;
+    if (bookNextBtn) bookNextBtn.disabled = currentPage >= total - 1;
+
+    if (bookContent && direction) {
+      bookContent.classList.remove('book-slide-next', 'book-slide-prev');
+      void bookContent.offsetWidth;
+      bookContent.classList.add(direction === 'next' ? 'book-slide-next' : 'book-slide-prev');
+    }
+
+    renderDots();
+  }
+
+  function goToPrevPage() {
+    if (currentPage > 0) {
+      currentPage--;
+      renderBookPage('prev');
+    }
+  }
+
+  function goToNextPage() {
+    if (currentPage < entries.length - 1) {
+      currentPage++;
+      renderBookPage('next');
+    }
+  }
+
+  bookPrevBtn?.addEventListener('click', goToPrevPage);
+  bookNextBtn?.addEventListener('click', goToNextPage);
+
+  // Keyboard navigation when focused on book stage
+  bookStage?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToPrevPage();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToNextPage();
+    }
+  });
+
+  // Pointer drag-to-slide (mouse cursor & touch) with live book-page tilt
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragDeltaX = 0;
+  let activePointerId: number | null = null;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function resetPageTransform() {
+    if (!bookStage) return;
+    bookStage.classList.remove('is-dragging');
+    bookStage.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease';
+    bookStage.style.transform = '';
+    bookStage.style.boxShadow = '';
+  }
+
+  bookStage?.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDragging = true;
+    activePointerId = e.pointerId;
+    dragStartX = e.clientX;
+    dragDeltaX = 0;
+    bookStage.classList.add('is-dragging');
+    bookStage.setPointerCapture(e.pointerId);
+  });
+
+  bookStage?.addEventListener('pointermove', (e) => {
+    if (!isDragging || e.pointerId !== activePointerId || !bookStage) return;
+    dragDeltaX = e.clientX - dragStartX;
+
+    const atStartEdge = currentPage === 0 && dragDeltaX > 0;
+    const atEndEdge = currentPage >= entries.length - 1 && dragDeltaX < 0;
+    const dampedX = atStartEdge || atEndEdge ? dragDeltaX * 0.25 : dragDeltaX * 0.72;
+
+    if (!reducedMotion.matches) {
+      const clampedX = Math.max(-140, Math.min(140, dampedX));
+      const rotateY = Math.max(-14, Math.min(14, clampedX * 0.1));
+      const tiltShadow = Math.min(28, Math.abs(clampedX) * 0.18);
+      bookStage.style.transformOrigin = clampedX < 0 ? 'left center' : 'right center';
+      bookStage.style.transform = `perspective(1200px) translateX(${clampedX}px) rotateY(${rotateY}deg)`;
+      bookStage.style.boxShadow = `
+        inset 14px 0 22px -16px rgba(27, 67, 50, 0.22),
+        inset -10px 0 18px -16px rgba(27, 67, 50, 0.14),
+        ${clampedX < 0 ? -10 : 10}px 14px ${24 + tiltShadow}px rgba(0, 0, 0, 0.24)
+      `;
+    }
+  });
+
+  function finishDrag(e: PointerEvent) {
+    if (!isDragging || e.pointerId !== activePointerId || !bookStage) return;
+    isDragging = false;
+    activePointerId = null;
+    if (bookStage.hasPointerCapture(e.pointerId)) {
+      bookStage.releasePointerCapture(e.pointerId);
+    }
+
+    const threshold = 55;
+    resetPageTransform();
+
+    if (dragDeltaX < -threshold) {
+      goToNextPage();
+    } else if (dragDeltaX > threshold) {
+      goToPrevPage();
+    }
+    dragDeltaX = 0;
+  }
+
+  bookStage?.addEventListener('pointerup', finishDrag);
+  bookStage?.addEventListener('pointercancel', finishDrag);
+
+  // Initial render
+  renderBookPage();
+</script>

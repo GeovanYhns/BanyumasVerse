@@ -1,0 +1,414 @@
+---
+import MascotIntro from "./MascotIntro.astro";
+const journeySteps = [
+  {
+    zona: 'Lereng Gunung Slamet',
+    photo: { name: 'cipendok', subject: 'Curug Cipendok', author: 'Pemkab Banyumas', file: 'Curug_Cipendok.jpg', license: '' },
+    elevasi: 'Hulu • Pegunungan',
+    ringkasan:
+      'Perjalanan dimulai dari kabut dingin kaki Gunung Slamet: hutan pinus dan damar, mata air panas belerang Pancuran Pitu, hingga air terjun megah Curug Cipendok.',
+    tujuan: 'Baturraden & Cilongok',
+    href: '/wisata?kategori=alam',
+  },
+  {
+    zona: 'Purwokerto',
+    photo: { name: 'museum', subject: 'Museum BRI Purwokerto', author: 'Nicho Pratama', file: 'Bank_BRI_Museum_Purwokerto.jpg', license: '' },
+    elevasi: 'Tengah • Jantung Kota',
+    ringkasan:
+      'Menurun ke pusat kota yang hidup: melihat jejak lahirnya bank rakyat pertama di Museum BRI (1895), menikmati panorama dari Menara Teratai, dan menyantap mendoan hangat di Sawangan.',
+    tujuan: 'Pusat Kota & Sawangan',
+    href: '/wisata?kategori=ikon-kota',
+  },
+  {
+    zona: 'Sokaraja',
+    photo: { name: 'sroto', subject: 'Sroto Sokaraja', author: 'Gunawan Kartapranata', file: 'Sroto_Sokaraja.JPG', license: '3.0' },
+    elevasi: 'Timur • Koridor Kuliner',
+    ringkasan:
+      'Singgah di sentra kuliner legendaris: semangkuk sroto berkuah sambal kacang dengan ketupat dan kerupuk cantir, serta oleh-oleh getuk goreng manis gula kelapa yang telah ada sejak 1918.',
+    tujuan: 'Sentra Sroto & Getuk',
+    href: '/kuliner',
+  },
+  {
+    zona: 'Kota Lama Banyumas',
+    photo: { name: 'masjid', subject: 'Masjid Nur Sulaiman, Banyumas', author: 'Tyo Satriany', file: 'Masjid_Nur_Sulaiman,_di_Banyumas.jpg', license: '4.0' },
+    elevasi: 'Kawasan bersejarah',
+    ringkasan:
+      'Mulai dari Alun-Alun Banyumas, lalu berjalan kaki ke Masjid Nur Sulaiman dan Museum Wayang Sendang Mas untuk mengenal bekas pusat Kadipaten Banyumas.',
+    tujuan: 'Jelajahi Kota Lama',
+    href: '/wisata#kota-lama-banyumas',
+  },
+  {
+    zona: 'Sungai Serayu',
+    photo: { name: 'serayu', subject: 'Jembatan Cindaga di atas Sungai Serayu', author: 'Tyo Satriany', file: 'Jembatan_Sungai_Serayu_Cindaga,_Rawalo,_Banyumas.jpg', license: '4.0' },
+    elevasi: 'Bentang sungai',
+    ringkasan:
+      'Di Cindaga, Jembatan Serayu melintasi aliran sungai yang lebar. Dari sini, perjalanan beralih dari jalanan kota ke lanskap air dan tepian hijau Banyumas.',
+    tujuan: 'Lihat Jembatan Cindaga di peta',
+    href: 'https://www.google.com/maps/search/?api=1&query=Jembatan+Cindaga+Banyumas',
+  },
+];
+---
+
+<section id="alur-perjalanan" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-24 lg:px-8">
+  <MascotIntro pose="salam">
+    <h2 slot="title" class="font-display text-3xl font-bold text-charcoal sm:text-4xl">
+      Alur Perjalanan: Hulu ke Hilir
+    </h2>
+    <p class="text-base leading-relaxed text-river-stone">
+      Mengikuti aliran air dari lereng gunung hingga muara sejarah, setiap titik di Banyumas
+      memiliki cerita, rasa, dan watak warganya sendiri.
+    </p>
+    </MascotIntro>
+
+  <div class="mt-6 rounded-2xl border border-sandstone/80 bg-surface/75 px-4 pt-4 pb-3 backdrop-blur-xs sm:px-6 sm:pt-5 sm:pb-4">
+    <div class="mb-2 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs font-semibold tracking-wide text-primary">
+        <span class="inline-block h-2 w-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+        <span>Jejak Perjalanan</span>
+        <span class="hidden text-river-stone font-normal sm:inline">· Klik titik atau geser kartu</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="journey-prev" aria-label="Kartu sebelumnya" aria-controls="journey-track" disabled>←</button>
+        <button type="button" id="journey-next" aria-label="Kartu berikutnya" aria-controls="journey-track">→</button>
+      </div>
+    </div>
+
+    <!-- Interactive Animated Journey Trail -->
+    <div class="journey-trail relative select-none pt-10 pb-2 sm:pt-12" aria-label="Indikator alur perjalanan Hulu ke Hilir">
+      <!-- Si Banyu Animated Traveler -->
+      <div id="banyu-traveler" class="banyu-traveler pointer-events-none absolute top-0 left-0 z-20" data-dir="forward" data-walking="false" aria-hidden="true">
+        <div class="banyu-sprite-wrap relative flex flex-col items-center">
+          <img
+            src="/si-banyu-salam.webp"
+            alt=""
+            width="96"
+            height="96"
+            class="banyu-sprite h-12 w-12 object-contain drop-shadow-sm sm:h-14 sm:w-14"
+          />
+          <span class="banyu-shadow -mt-1.5 h-1.5 w-8 rounded-full bg-charcoal/20 blur-[1px]"></span>
+        </div>
+      </div>
+
+      <!-- Winding River / Path SVG -->
+      <div class="relative h-10 w-full">
+        <svg class="h-full w-full overflow-visible" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="serayu-flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--color-primary)" />
+              <stop offset="55%" stop-color="var(--color-primary-light, #2d6a4f)" />
+              <stop offset="100%" stop-color="var(--color-secondary)" />
+            </linearGradient>
+          </defs>
+          <!-- Base track -->
+          <path
+            d="M 20,22 C 140,8 220,34 340,20 C 460,6 540,34 660,20 C 780,6 860,32 980,18"
+            fill="none"
+            stroke="var(--color-sandstone)"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-dasharray="8 8"
+          />
+          <!-- Animated flowing water/progress track -->
+          <path
+            id="journey-progress-path"
+            d="M 20,22 C 140,8 220,34 340,20 C 460,6 540,34 660,20 C 780,6 860,32 980,18"
+            fill="none"
+            stroke="url(#serayu-flow-grad)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <!-- Milestone Pins -->
+        <div class="absolute inset-0 flex items-center justify-between px-[1%] sm:px-[1.5%]">
+          {journeySteps.map((step, index) => (
+            <button
+              type="button"
+              class="journey-pin group relative flex flex-col items-center focus:outline-none"
+              data-step-index={index}
+              aria-label={`Lompat ke titik ${index + 1}: ${step.zona}`}
+            >
+              <span class="journey-pin-dot flex h-7 w-7 items-center justify-center rounded-full border-2 border-sandstone bg-surface text-xs font-bold text-river-stone shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:border-primary group-hover:text-primary sm:h-8 sm:w-8">
+                {index + 1}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Zone Labels -->
+      <div class="mt-1.5 grid grid-cols-5 gap-1 text-center">
+        {journeySteps.map((step, index) => (
+          <button
+            type="button"
+            class="journey-pin-label truncate px-0.5 text-[11px] font-medium text-river-stone transition-colors hover:text-primary sm:text-xs"
+            data-step-index={index}
+          >
+            {step.zona}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div id="journey-track" role="region" aria-label="Kartu alur perjalanan" tabindex="0" data-lenis-prevent
+    class="relative grid grid-flow-col auto-cols-[88%] gap-4 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pt-3 pb-6 sm:auto-cols-[47%] lg:auto-cols-[calc((100%-3rem)/3)] lg:gap-6">
+    {
+      journeySteps.map((step, index) => (
+        <div class="journey-stop min-w-0 snap-start">
+        <article class="journey-card flex h-full flex-col overflow-hidden rounded-2xl border border-sandstone bg-surface">
+          <figure>
+            <div class="journey-photo aspect-[4/3] overflow-hidden">
+              <img src={'/images/perjalanan/' + step.photo.name + '.webp'} alt={step.photo.subject} width="800" height="600" loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <figcaption class="px-5 pt-2 text-xs leading-relaxed text-river-stone">
+              Foto: <a href={'https://commons.wikimedia.org/wiki/File:' + step.photo.file} class="underline">{step.photo.author}</a>
+              {step.photo.license ? <> · <a class="underline" href={'https://creativecommons.org/licenses/by-sa/' + step.photo.license + '/'}>CC BY-SA {step.photo.license}</a></> : ' · Domain publik'}
+            </figcaption>
+          </figure>
+          <div class="flex-1 px-5 pt-5">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-surface">
+                {index + 1}
+              </span>
+              <span class="text-xs font-semibold tracking-wide text-secondary">
+                {step.elevasi}
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-display text-xl font-bold text-charcoal group-hover:text-primary transition-colors">
+              {step.zona}
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-river-stone">
+              {step.ringkasan}
+            </p>
+          </div>
+
+          <div class="mx-5 mt-6 mb-5 border-t border-sandstone/70 pt-4">
+            <a
+              href={step.href}
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-light"
+            >
+              <span>{step.tujuan}</span>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </article>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  #journey-prev, #journey-next {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-sandstone);
+    color: var(--color-primary); background: var(--color-surface); font-size: 1.25rem; cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+  #journey-prev:hover:not(:disabled), #journey-next:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  }
+  #journey-prev:disabled, #journey-next:disabled { opacity: .4; cursor: default; }
+
+  /* Pin states */
+  .journey-pin[data-state="passed"] .journey-pin-dot {
+    border-color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+    color: var(--color-primary);
+  }
+  .journey-pin[data-state="active"] .journey-pin-dot {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-surface);
+    transform: scale(1.14);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
+  .journey-pin-label[data-active="true"] {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  /* Si Banyu walking/galloping traveler */
+  .banyu-traveler {
+    transform: translateX(var(--banyu-x, 0px)) translateX(-50%);
+    transition: transform 90ms linear;
+    will-change: transform;
+  }
+  .banyu-sprite-wrap {
+    transition: transform 220ms ease-out;
+  }
+  .banyu-traveler[data-dir="backward"] .banyu-sprite-wrap {
+    transform: scaleX(-1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .banyu-sprite {
+      animation: banyu-idle 2.4s ease-in-out infinite;
+      transform-origin: 50% 85%;
+    }
+    .banyu-shadow {
+      animation: banyu-shadow-idle 2.4s ease-in-out infinite;
+    }
+    .banyu-traveler[data-walking="true"] .banyu-sprite {
+      animation: banyu-gallop 0.42s ease-in-out infinite;
+    }
+    .banyu-traveler[data-walking="true"] .banyu-shadow {
+      animation: banyu-shadow-gallop 0.42s ease-in-out infinite;
+    }
+  }
+
+  @keyframes banyu-idle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(1.5deg); }
+  }
+  @keyframes banyu-shadow-idle {
+    0%, 100% { transform: scaleX(1); opacity: 0.25; }
+    50% { transform: scaleX(0.9); opacity: 0.18; }
+  }
+  @keyframes banyu-gallop {
+    0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+    35% { transform: translateY(-8px) rotate(4deg) scale(1.03); }
+    70% { transform: translateY(-2px) rotate(-1deg) scale(0.99); }
+  }
+  @keyframes banyu-shadow-gallop {
+    0%, 100% { transform: scaleX(1.05); opacity: 0.28; }
+    35% { transform: scaleX(0.72); opacity: 0.12; }
+    70% { transform: scaleX(0.95); opacity: 0.22; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .journey-photo img { transition: transform 320ms ease-out; }
+    .journey-photo:hover img { transform: scale(1.045); }
+    .journey-card { transition: translate 180ms ease-out, box-shadow 180ms ease-out; }
+    .journey-stop[data-near] .journey-card, .journey-stop:focus-within .journey-card {
+      translate: 0 -7px;
+      box-shadow: 0 14px 28px rgb(22 66 52 / 16%);
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#alur-perjalanan')!;
+  const stops = [...section.querySelectorAll<HTMLElement>('.journey-stop')];
+  const track = document.querySelector<HTMLElement>('#journey-track')!;
+  const prev = document.querySelector<HTMLButtonElement>('#journey-prev')!;
+  const next = document.querySelector<HTMLButtonElement>('#journey-next')!;
+  const trail = section.querySelector<HTMLElement>('.journey-trail')!;
+  const traveler = section.querySelector<HTMLElement>('#banyu-traveler')!;
+  const progressPath = section.querySelector<SVGPathElement>('#journey-progress-path')!;
+  const pins = [...section.querySelectorAll<HTMLButtonElement>('.journey-pin')];
+  const pinLabels = [...section.querySelectorAll<HTMLButtonElement>('.journey-pin-label')];
+
+  const pathLength = progressPath.getTotalLength();
+  progressPath.style.strokeDasharray = `${pathLength}`;
+  progressPath.style.strokeDashoffset = `${pathLength}`;
+
+  let lastScrollLeft = track.scrollLeft;
+  let walkTimer: number | undefined;
+
+  function syncJourneyVisuals() {
+    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+    const currentScroll = track.scrollLeft;
+    const progress = Math.min(1, Math.max(0, currentScroll / maxScroll));
+
+    // Update prev/next buttons
+    prev.disabled = currentScroll <= 1;
+    next.disabled = currentScroll >= maxScroll - 1;
+
+    // Detect walking state & direction
+    const delta = currentScroll - lastScrollLeft;
+    if (Math.abs(delta) > 0.5) {
+      traveler.dataset.dir = delta > 0 ? 'forward' : 'backward';
+      traveler.dataset.walking = 'true';
+      window.clearTimeout(walkTimer);
+      walkTimer = window.setTimeout(() => {
+        traveler.dataset.walking = 'false';
+      }, 220);
+    }
+    lastScrollLeft = currentScroll;
+
+    // Move Si Banyu along the trail between first pin and last pin
+    const firstPin = pins[0];
+    const lastPin = pins[pins.length - 1];
+    if (firstPin && lastPin) {
+      const trailRect = trail.getBoundingClientRect();
+      const firstRect = firstPin.getBoundingClientRect();
+      const lastRect = lastPin.getBoundingClientRect();
+      const startX = firstRect.left - trailRect.left + firstRect.width / 2;
+      const endX = lastRect.left - trailRect.left + lastRect.width / 2;
+      const currentX = startX + (endX - startX) * progress;
+      traveler.style.setProperty('--banyu-x', `${currentX}px`);
+    }
+
+    // Animate river progress path
+    progressPath.style.strokeDashoffset = `${pathLength * (1 - progress)}`;
+
+    // Highlight active/passed milestone pins
+    const activeIndex = Math.min(
+      pins.length - 1,
+      Math.round(progress * (pins.length - 1))
+    );
+    pins.forEach((pin, idx) => {
+      if (idx === activeIndex) pin.dataset.state = 'active';
+      else if (idx < activeIndex) pin.dataset.state = 'passed';
+      else delete pin.dataset.state;
+    });
+    pinLabels.forEach((label, idx) => {
+      label.dataset.active = idx === activeIndex ? 'true' : 'false';
+    });
+  }
+
+  function scrollToStop(index: number) {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const stop = stops[index];
+    if (!stop) return;
+    const target = Math.min(stop.offsetLeft, maxScroll);
+    track.scrollTo({
+      left: target,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
+
+  function move(direction: number) {
+    const last = track.scrollWidth - track.clientWidth;
+    const positions = stops.map(stop => Math.min(stop.offsetLeft, last));
+    const target = direction > 0
+      ? positions.find(x => x > track.scrollLeft + 2)
+      : positions.reverse().find(x => x < track.scrollLeft - 2);
+    if (target !== undefined) {
+      track.scrollTo({
+        left: target,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    }
+  }
+
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  pins.forEach((pin, idx) => pin.addEventListener('click', () => scrollToStop(idx)));
+  pinLabels.forEach((label, idx) => label.addEventListener('click', () => scrollToStop(idx)));
+
+  track.addEventListener('scroll', syncJourneyVisuals, { passive: true });
+  new ResizeObserver(syncJourneyVisuals).observe(track);
+  new ResizeObserver(syncJourneyVisuals).observe(trail);
+  syncJourneyVisuals();
+
+  const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  section.addEventListener('pointermove', event => {
+    if (!motion.matches || event.pointerType !== 'mouse') return;
+    let nearest: HTMLElement | undefined;
+    let distance = 36;
+    for (const stop of stops) {
+      const rect = stop.getBoundingClientRect();
+      const gap = Math.hypot(Math.max(rect.left - event.clientX, 0, event.clientX - rect.right),
+        Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom));
+      if (gap < distance) { distance = gap; nearest = stop; }
+    }
+    stops.forEach(stop => stop.toggleAttribute('data-near', stop === nearest));
+  }, { passive: true });
+  section.addEventListener('pointerleave', () => stops.forEach(stop => stop.removeAttribute('data-near')));
+</script>

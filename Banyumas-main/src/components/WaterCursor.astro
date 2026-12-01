@@ -1,0 +1,52 @@
+<div id="water-cursor" aria-hidden="true"></div>
+
+<style>
+  #water-cursor {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #water-cursor :global(i) {
+    position: absolute;
+    width: 15px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(38, 124, 132, .7);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 1px 2px rgba(21,69,70,.2);
+    translate: -50% -50%;
+  }
+  @media print, (prefers-reduced-motion: reduce) {
+    #water-cursor { display: none; }
+  }
+</style>
+
+<script>
+  const layer = document.getElementById('water-cursor')!;
+  const enabled = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let lastTime = 0;
+  let lastX = 0;
+  let lastY = 0;
+
+  function ripple(event: PointerEvent) {
+    if (!enabled.matches || event.pointerType !== 'mouse') return;
+    const click = event.type === 'pointerdown';
+    const now = performance.now();
+    if (!click && (now - lastTime < 85 || Math.hypot(event.clientX - lastX, event.clientY - lastY) < 12)) return;
+    lastTime = now;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    const ring = document.createElement('i');
+    ring.style.left = lastX + 'px';
+    ring.style.top = lastY + 'px';
+    layer.append(ring);
+    const animation = ring.animate([
+      { transform: 'scale(.42)', opacity: .75 },
+      { transform: click ? 'scale(3.4)' : 'scale(1.8)', opacity: 0 }
+    ], { duration: click ? 700 : 480, easing: 'cubic-bezier(.2,.55,.4,1)' });
+    animation.onfinish = () => ring.remove();
+  }
+  window.addEventListener('pointermove', ripple, { passive: true });
+  window.addEventListener('pointerdown', ripple, { passive: true });
+</script>
