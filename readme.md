@@ -1,3 +1,0 @@
-geovan
-dani
-alghi
