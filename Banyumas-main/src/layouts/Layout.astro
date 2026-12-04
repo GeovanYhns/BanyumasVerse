@@ -10,7 +10,7 @@ interface Props {
 }
 
 const {
-  title = 'Banyumas Verse – Jelajah Banyumas dari Lereng Slamet sampai Serayu',
+  title = 'Ngapak Bae – Jelajah Banyumas dari Lereng Slamet sampai Serayu',
   description = 'Portal wisata, kuliner otentik, budaya tradisi, peta interaktif, dan kamus dialek Ngapak Kabupaten Banyumas.',
 } = Astro.props;
 ---
@@ -35,6 +35,13 @@ const {
     />
   </head>
   <body class="flex min-h-screen flex-col bg-rice-paper text-charcoal antialiased">
+    <!-- Top Scroll Progress Indicator -->
+    <div
+      id="scroll-progress-bar"
+      class="pointer-events-none fixed top-0 left-0 z-[90] h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-primary via-tertiary to-secondary"
+      aria-hidden="true"
+    ></div>
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-surface"
@@ -54,7 +61,7 @@ const {
     <script>
       import gsap from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
-      import { animate, inView, hover, press } from 'motion';
+      import { animate, hover, press } from 'motion';
       import Lenis from 'lenis';
 
       gsap.registerPlugin(ScrollTrigger);
@@ -75,78 +82,115 @@ const {
           lenis.raf(time * 1000);
         });
         gsap.ticker.lagSmoothing(0);
-        // 1. GSAP + ScrollTrigger: Word-by-word heading reveal
-        const excludedSelectors =
-          '#hero-3d-title, #budaya-modal h2, #quiz-result-panel h2, #quiz-question, #day-slots-container h2';
-        const headings = Array.from(document.querySelectorAll('main h1, main h2')).filter(
-          (el) => !el.matches(excludedSelectors) && (el as HTMLElement).offsetParent !== null
-        );
-
-        headings.forEach((heading) => {
-          const text = heading.textContent?.trim();
-          if (!text) return;
-
-          const tokens = text.split(/(\s+)/);
-          heading.textContent = '';
-
-          const wordSpans: HTMLElement[] = [];
-
-          tokens.forEach((token) => {
-            if (/^\s+$/.test(token)) {
-              heading.appendChild(document.createTextNode(token));
-            } else if (token.length > 0) {
-              const mask = document.createElement('span');
-              mask.className = 'inline-block overflow-hidden align-bottom py-[0.08em] -my-[0.08em]';
-
-              const inner = document.createElement('span');
-              inner.className = 'inline-block will-change-transform';
-              inner.textContent = token;
-
-              mask.appendChild(inner);
-              heading.appendChild(mask);
-              wordSpans.push(inner);
-            }
-          });
-
-          if (wordSpans.length === 0) return;
-
-          gsap.from(wordSpans, {
-            yPercent: 115,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.055,
-            ease: 'expo.out',
-            clearProps: 'transform,opacity',
+        // 1. Top Scroll Progress Indicator
+        const progressBar = document.getElementById('scroll-progress-bar');
+        if (progressBar) {
+          gsap.to(progressBar, {
+            scaleX: 1,
+            ease: 'none',
             scrollTrigger: {
-              trigger: heading,
-              start: 'top 90%',
-              once: true,
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.15,
             },
           });
-        });
+        }
 
-        // 2. Motion: Entrance animations on scroll / load
-        const entranceTargets = Array.from(
-          document.querySelectorAll('main article, main .grid > a.group, main section > div.rounded-2xl')
-        ).filter((el) => (el as HTMLElement).offsetParent !== null);
+        // 2. Cinematic Scroll-Motion (ala magangdiskominfo.my.id):
+        //    Each heading, paragraph, card, and block glides in ("mendekat") when in view
+        //    and fades/scales away directionally (exit-top / exit-bottom) when scrolled past.
+        const motionCss = `
+          .sm-item {
+            will-change: transform, opacity;
+            opacity: 0;
+            transform: translateY(32px) scale(0.95);
+            transition:
+              opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+          .sm-item.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+          }
+          .sm-item.exit-top {
+            opacity: 0;
+            transform: scale(0.94) translateY(-26px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+          }
+          .sm-item.exit-bottom {
+            opacity: 0;
+            transform: scale(0.94) translateY(26px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .sm-item {
+              transition: none !important;
+              transform: none !important;
+              opacity: 1 !important;
+            }
+          }
+        `;
+        const motionStyle = document.createElement('style');
+        motionStyle.textContent = motionCss;
+        document.head.appendChild(motionStyle);
 
-        entranceTargets.forEach((el, index) => {
-          inView(
-            el,
-            () => {
-              animate(
-                el,
-                { opacity: [0.01, 1], y: [20, 0] },
-                {
-                  duration: 0.55,
-                  delay: Math.min((index % 4) * 0.06, 0.18),
-                  ease: [0.16, 1, 0.3, 1],
-                }
-              );
-            },
-            { amount: 0.12 }
+        const scrollTargets = Array.from(
+          document.querySelectorAll(
+            'main h1, main h2, main section p, main article, main .grid > a.group, main section > div.rounded-2xl, main section > div.rounded-3xl, main #kamus-book-wrapper, main #hall-of-fame-section, main .kamus-spotlight-header, main #alur-perjalanan .journey-trail'
+          )
+        ).filter((el) => {
+          const htmlEl = el as HTMLElement;
+          return (
+            htmlEl.offsetParent !== null &&
+            !el.matches('#hero-3d-title, #budaya-modal *, #quiz-result-panel *, #quiz-question') &&
+            !el.closest('#hero-3d-title') &&
+            !el.closest('#journey-track') &&
+            !el.parentElement?.closest('article') &&
+            !el.parentElement?.closest('#kamus-book-wrapper') &&
+            !el.parentElement?.closest('#hall-of-fame-section') &&
+            !el.parentElement?.closest('.kamus-spotlight-header')
           );
         });
+
+        scrollTargets.forEach((el, idx) => {
+          const htmlEl = el as HTMLElement;
+          htmlEl.classList.add('sm-item');
+          // Subtle stagger for sibling cards in grids
+          if (el.matches('article, .grid > a.group')) {
+            htmlEl.style.transitionDelay = `${(idx % 3) * 80}ms`;
+          }
+        });
+
+        const scrollObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const el = entry.target;
+              const rect = entry.boundingClientRect;
+
+              if (entry.isIntersecting) {
+                el.classList.add('is-visible');
+                el.classList.remove('exit-top', 'exit-bottom');
+              } else {
+                el.classList.remove('is-visible');
+                if (rect.top < 0) {
+                  el.classList.add('exit-top');
+                  el.classList.remove('exit-bottom');
+                } else {
+                  el.classList.add('exit-bottom');
+                  el.classList.remove('exit-top');
+                }
+              }
+            });
+          },
+          {
+            root: null,
+            threshold: 0.08,
+            rootMargin: '-3% 0px -3% 0px',
+          }
+        );
+
+        scrollTargets.forEach((el) => scrollObserver.observe(el));
 
         // 3. Motion: Tactile hover & press micro-interactions
         const hoverCards = document.querySelectorAll('main article.group, main a.group');

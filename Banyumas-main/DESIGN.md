@@ -1,5 +1,5 @@
 ---
-name: Ngapak Pisan
+name: Ngapak Bae
 description: Jelajah Budaya dan Wisata Banyumas dari Lereng Slamet sampai Serayu
 colors:
   primary: "#1b4d3e"
@@ -72,13 +72,13 @@ components:
     padding: "24px"
 ---
 
-# Design System: Ngapak Pisan
+# Design System: Ngapak Bae
 
 ## Overview
 
 **Creative North Star: "Slamet Ke Serayu: Kehangatan Bumi & Jiwa Cablaka"**
 
-Desain sistem *Ngapak Pisan* memadukan kemegahan alam pegunungan Gunung Slamet yang sejuk nan asri dengan kehangatan tanah liat lembah Sungai Serayu serta kearifan tradisi Batik Banyumasan. Antarmuka dirancang untuk memancarkan aura keramahan (*semanak*), keterbukaan (*cablaka*), dan kebanggaan lokal tanpa terjerumus pada estetika folklorik yang kusam atau usang.
+Desain sistem *Ngapak Bae* memadukan kemegahan alam pegunungan Gunung Slamet yang sejuk nan asri dengan kehangatan tanah liat lembah Sungai Serayu serta kearifan tradisi Batik Banyumasan. Antarmuka dirancang untuk memancarkan aura keramahan (*semanak*), keterbukaan (*cablaka*), dan kebanggaan lokal tanpa terjerumus pada estetika folklorik yang kusam atau usang.
 
 Struktur visual berorientasi pada kenyamanan membaca (*editorial storytelling*) yang dipadukan dengan interaktivitas modern yang responsif. Kami secara tegas menolak layout kartu kaku yang generik ala template korporat; sebaliknya, antarmuka menghadirkan ritme organik dengan bidang pembatas halus bertema motif batik lumbon dan aksen kuningan klasik.
 

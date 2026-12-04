@@ -1,6 +1,6 @@
 # Rencana Website Budaya Banyumas
 
-**Judul:** *Ngapak Pisan: Jelajah Banyumas dari Lereng Slamet sampai Serayu*
+**Judul:** *Ngapak Bae: Jelajah Banyumas dari Lereng Slamet sampai Serayu*
 **Tema lomba:** Jelajah Nusantara Digital: Wisata dan Budaya Daerahku
 
 ---

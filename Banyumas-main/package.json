@@ -1,8 +1,8 @@
 {
-  "name": "ngapak-pisan",
+  "name": "ngapak-bae",
   "type": "module",
   "version": "1.0.0",
-  "description": "Ngapak Pisan: Jelajah Banyumas dari Lereng Slamet sampai Serayu",
+  "description": "Ngapak Bae: Jelajah Banyumas dari Lereng Slamet sampai Serayu",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD): Ngapak Pisan – Jelajah Banyumas dari Lereng Slamet sampai Serayu
+# Product Requirements Document (PRD): Ngapak Bae – Jelajah Banyumas dari Lereng Slamet sampai Serayu
 
 **Tema Lomba:** Jelajah Nusantara Digital: Wisata dan Budaya Daerahku  
 **Status:** Ready for Development / Triage  
@@ -17,7 +17,7 @@ Selain itu, citra dialek "Ngapak" sering kali hanya dipandang sebagai humor sema
 
 ## 2. Solution
 
-Membangun platform website edukatif, interaktif, dan berorientasi *storytelling* berjudul **"Ngapak Pisan: Jelajah Banyumas dari Lereng Slamet sampai Serayu"**.
+Membangun platform website edukatif, interaktif, dan berorientasi *storytelling* berjudul **"Ngapak Bae: Jelajah Banyumas dari Lereng Slamet sampai Serayu"**.
 
 Website ini menyajikan:
 1. **Naratif Geografis & Budaya:** Alur eksplorasi terpadu yang mengikuti bentang alam Banyumas: *Gunung Slamet (hulu) → Baturraden → Purwokerto → Sungai Serayu → Kota Lama Banyumas*.

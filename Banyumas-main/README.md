@@ -1,6 +1,10 @@
-# Ngapak Pisan: Jelajah Banyumas dari Lereng Slamet sampai Serayu
+# Ngapak Bae: Jelajah Banyumas dari Lereng Slamet sampai Serayu
 
 Website eksplorasi wisata, kuliner, dan budaya Kabupaten Banyumas untuk kompetisi **Jelajah Nusantara Digital: Wisata dan Budaya Daerahku**.
+
+## Daerah yang Diangkat
+
+Karya ini mengangkat Kabupaten Banyumas, Jawa Tengah. Pengunjung mengikuti perjalanan dari lereng Gunung Slamet di Baturraden, melalui Purwokerto dan sentra kuliner Sokaraja, hingga kawasan Kota Lama Banyumas di tepi Sungai Serayu. Sepanjang perjalanan, pengunjung dapat mengenal kesenian Ebeg, mendengar cerita di balik sroto Sokaraja, dan berlatih kosakata khas dialek Ngapak.
 
 ## Fitur & Halaman Utama
 
@@ -23,22 +27,47 @@ Website eksplorasi wisata, kuliner, dan budaya Kabupaten Banyumas untuk kompetis
 
 ## Cara Menjalankan secara Lokal
 
+Gunakan Node.js 22 dengan npm 10 atau lebih baru. Dari direktori yang memuat `package.json`, jalankan perintah berikut.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Untuk membangun versi produksi statis:
+Buka alamat yang ditampilkan di terminal (biasanya `http://localhost:4321`). Untuk melihat hasil produksi secara lokal, hentikan server dengan Ctrl+C, lalu jalankan kedua perintah berikut.
 
 ```bash
 npm run build
 npm run preview
 ```
 
+## Daftar Sumber Aset
+
+Tabel ini merangkum kredit yang tercatat dalam katalog proyek. Rincian per gambar terdapat pada kolom `imageCredit` di [data budaya](src/data/budaya.json), [data kuliner](src/data/kuliner.json), dan [data wisata](src/data/wisata.json). Situs juga menampilkannya di halaman `/referensi`.
+
+| Aset | Sumber tercatat | Lisensi atau keterangan |
+| --- | --- | --- |
+| Gambar Ebeg, Lengger, Calung, Wayang Kulit Gagrak Banyumasan, Batik Banyumasan, dan sejarah Kota Lama | Wikimedia Commons | CC BY-SA 4.0 |
+| Ilustrasi Bahasa Banyumasan dan Begalan | Ngapak Bae | Ilustrasi editorial yang dibuat dengan bantuan AI |
+| Gambar Tempe Mendoan dan Dawet Ayu | Wikimedia Commons | CC BY-SA 4.0 |
+| Gambar Sroto Sokaraja dan Getuk Goreng Sokaraja | Wikimedia Commons | CC BY-SA 3.0 |
+| Gambar Nopia dan Mino | Wikimedia Commons | CC BY 4.0 |
+| Gambar Keripik Tempe Purwokerto | Wikimedia Commons | CC0 |
+| Gambar Lokawisata Baturraden, Kebun Raya Baturraden, Telaga Sunyi, Curug Gomblang, Menara Pandang Teratai, dan Kawasan Kota Lama | Wikimedia Commons | CC BY-SA 4.0 |
+| Gambar Curug Cipendok pada katalog wisata | Wikimedia Commons | CC BY-SA 3.0 |
+| Gambar Museum BRI Purwokerto pada katalog wisata | Wikimedia Commons | Domain publik |
+| Peta dasar pada halaman wisata | [Kontributor OpenStreetMap](https://www.openstreetmap.org/copyright) | Data peta berlisensi ODbL |
+| Huruf untuk judul dan teks | Google Fonts | [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) dan [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) |
+
+Katalog mencatat sumber dan lisensi gambar Wikimedia secara umum. Nama pembuat dan tautan berkas asli belum tercantum. Asal maskot Si Banyu, favicon, gambar pembuka Purwokerto, dan gambar perjalanan di [folder aset](public/) juga belum terdokumentasi.
+
 ## Pernyataan Penggunaan AI (Pasal 4.2)
 
-Proyek ini dikembangkan dengan bantuan terbatas alat kecerdasan buatan (AI) untuk:
+Tim menggunakan alat kecerdasan buatan (AI) untuk pekerjaan berikut.
+
 - Penyusunan kerangka perencanaan teknis (`PRODUCT.md`, `DESIGN.md`, `Docs/PRD.md`, dan `tasks/`).
 - Bantuan penulisan struktur awal komponen Astro, konfigurasi Tailwind CSS, serta validasi skema JSON.
+- Pembuatan ilustrasi editorial untuk entri Bahasa Banyumasan dan Begalan.
+- Penyuntingan bahasa dan penyusunan dokumentasi README.
 
 Seluruh kurasi konten budaya, desain antarmuka, dan logika aplikasi telah ditinjau, disesuaikan, serta dapat dijelaskan sepenuhnya oleh pengembang.

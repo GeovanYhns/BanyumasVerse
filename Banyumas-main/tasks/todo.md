@@ -1,4 +1,4 @@
-# Tasks Checklist: Ngapak Pisan
+# Tasks Checklist: Ngapak Bae
 
 Rencana kerja teknis berdasarkan `tasks/plan.md`. Setiap task mengadopsi prinsip *vertical slicing* sehingga menghasilkan fungsi yang dapat diverifikasi secara mandiri.
 

@@ -1,4 +1,4 @@
-# Implementation Plan: Ngapak Pisan – Jelajah Banyumas dari Lereng Slamet sampai Serayu
+# Implementation Plan: Ngapak Bae – Jelajah Banyumas dari Lereng Slamet sampai Serayu
 
 **Source Specs:**
 - `PRODUCT.md` (Product truth & principles)
@@ -10,7 +10,7 @@
 
 ## Overview
 
-Membangun website statis interaktif berbasis *JAMstack* (**Astro + Tailwind CSS + Leaflet**) bertajuk *"Ngapak Pisan: Jelajah Banyumas dari Lereng Slamet sampai Serayu"*. Aplikasi ini dirancang untuk kompetisi *"Jelajah Nusantara Digital: Wisata dan Budaya Daerahku"*, berfokus pada keaslian desain (30%), fungsionalitas & peta interaktif (25%), *storytelling* geografis hulu ke hilir (20%), orisinalitas & transparansi sumber (15%), serta performa kode & responsivitas (10%). 
+Membangun website statis interaktif berbasis *JAMstack* (**Astro + Tailwind CSS + Leaflet**) bertajuk *"Ngapak Bae: Jelajah Banyumas dari Lereng Slamet sampai Serayu"*. Aplikasi ini dirancang untuk kompetisi *"Jelajah Nusantara Digital: Wisata dan Budaya Daerahku"*, berfokus pada keaslian desain (30%), fungsionalitas & peta interaktif (25%), *storytelling* geografis hulu ke hilir (20%), orisinalitas & transparansi sumber (15%), serta performa kode & responsivitas (10%). 
 
 Seluruh fitur berjalan murni di sisi klien (*zero-backend*) dengan penyimpanan rencana perjalanan (*itinerary*) dan status kuis menggunakan `localStorage`.
 

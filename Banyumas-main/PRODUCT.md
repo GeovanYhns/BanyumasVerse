@@ -18,7 +18,7 @@ Astro + Tailwind CSS + Leaflet (Static JAMstack, client-side only)
 
 ## Product Purpose
 
-Membangun portal penjelajahan budaya dan wisata Kabupaten Banyumas bertajuk **"Ngapak Pisan: Jelajah Banyumas dari Lereng Slamet sampai Serayu"**. Produk ini bertujuan mempromosikan pariwisata daerah, meluruskan stereotipe dialek Ngapak agar diapresiasi kekayaan nilai sosialnya (*cablaka* / egaliter), serta menyediakan penyusun rencana perjalanan interaktif tanpa hambatan teknis.
+Membangun portal penjelajahan budaya dan wisata Kabupaten Banyumas bertajuk **"Ngapak Bae: Jelajah Banyumas dari Lereng Slamet sampai Serayu"**. Produk ini bertujuan mempromosikan pariwisata daerah, meluruskan stereotipe dialek Ngapak agar diapresiasi kekayaan nilai sosialnya (*cablaka* / egaliter), serta menyediakan penyusun rencana perjalanan interaktif tanpa hambatan teknis.
 
 ## Positioning
 
@@ -53,7 +53,7 @@ Satu-satunya web penjelajahan Banyumas yang menggabungkan:
 
 ## Brand Commitments
 
-- **Nama Resmi:** *Ngapak Pisan: Jelajah Banyumas dari Lereng Slamet sampai Serayu*
+- **Nama Resmi:** *Ngapak Bae: Jelajah Banyumas dari Lereng Slamet sampai Serayu*
 - **Suara & Nada (Voice & Tone):** Hangat, ramah (*semanak*), komunikatif, disisipi dialek Ngapak secara wajar, bersahabat, namun tetap berwibawa dan penuh hormat saat mendokumentasikan nilai tradisi luhur.
 - **Identitas Visual:** Bernuansa alam pegunungan Slamet, tanah subur Sungai Serayu, dan sentuhan motif klasik Batik Banyumasan (Jonasan & Sekar Jagad).
 
