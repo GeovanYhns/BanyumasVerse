@@ -3,6 +3,7 @@ const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { href: '/', label: 'Beranda' },
+  { href: '/khas-banyumas', label: 'Khas Banyumas' },
   { href: '/budaya', label: 'Budaya' },
   { href: '/kuliner', label: 'Kuliner' },
   { href: '/wisata', label: 'Wisata' },
@@ -57,7 +58,7 @@ function isActive(href: string, current: string) {
             <a
               href={link.href}
               class:list={[
-                'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-200',
+                'whitespace-nowrap rounded-full px-2.5 py-2 xl:px-3.5 text-sm font-semibold transition-colors duration-200',
                 active
                   ? 'bg-primary text-surface'
                   : 'text-charcoal hover:bg-sandstone/60 hover:text-primary',

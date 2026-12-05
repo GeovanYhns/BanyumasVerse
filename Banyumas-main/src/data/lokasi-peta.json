@@ -1,0 +1,42 @@
+[
+  {
+    "id": "java-heritage",
+    "nama": "Java Heritage Hotel",
+    "kategori": "hotel",
+    "lokasi": "Jl. Dr. Angka, Purwokerto",
+    "lat": -7.41546,
+    "lng": 109.23878,
+    "ringkasan": "Pilihan untuk keluarga dengan kolam renang, area anak, dan restoran atap.",
+    "sumber": "https://javaheritagehotel.com/"
+  },
+  {
+    "id": "aston-purwokerto",
+    "nama": "ASTON Purwokerto Hotel & Convention Center",
+    "kategori": "hotel",
+    "lokasi": "Jl. Overste Isdiman No. 33, Purwokerto",
+    "lat": -7.417274,
+    "lng": 109.244864,
+    "ringkasan": "Pilihan untuk perjalanan bisnis dengan ruang pertemuan dan ballroom.",
+    "sumber": "https://sisparnas.kemenpar.go.id/p/19126"
+  },
+  {
+    "id": "curug-bayan",
+    "nama": "Curug Bayan",
+    "kategori": "curug",
+    "lokasi": "Ketenger, Baturraden",
+    "lat": -7.32462,
+    "lng": 109.21825,
+    "ringkasan": "Air terjun di Desa Ketenger, dekat kawasan wisata Baturraden.",
+    "sumber": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-bayan"
+  },
+  {
+    "id": "curug-telu",
+    "nama": "Curug Telu",
+    "kategori": "curug",
+    "lokasi": "Karangsalam, Baturraden",
+    "lat": -7.3199125,
+    "lng": 109.2419531,
+    "ringkasan": "Salah satu tujuan jalur jelajah curug di Desa Karangsalam bersama Sendang Bidadari dan Kedung Ila.",
+    "sumber": "https://dolanbanyumas.banyumaskab.go.id/desa_wisata/detail?o=karangsalam"
+  }
+]

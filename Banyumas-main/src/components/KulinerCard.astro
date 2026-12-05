@@ -29,7 +29,7 @@ const { item } = Astro.props;
 const sentraUtama = item.rekomendasiTempat[0];
 ---
 
-<article class="group flex flex-col rounded-2xl border border-sandstone bg-surface p-3 shadow-subtle transition-all duration-300 hover:shadow-elevated">
+<article id={item.slug} class="group flex flex-col rounded-2xl border border-sandstone bg-surface p-3 shadow-subtle transition-all duration-300 hover:shadow-elevated">
   <!-- Top Image Wrapper with Floating Bookmark & Overlapping Category Pill -->
   <div class="relative">
     <div class="aspect-[16/10] w-full overflow-hidden rounded-xl bg-sandstone/40">

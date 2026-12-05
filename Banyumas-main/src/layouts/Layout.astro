@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = 'Ngapak Bae – Jelajah Banyumas dari Lereng Slamet sampai Serayu',
-  description = 'Portal wisata, kuliner otentik, budaya tradisi, peta interaktif, dan kamus dialek Ngapak Kabupaten Banyumas.',
+  description = 'Portal wisata, kuliner otentik, budaya tradisi, peta wisata, dan kamus dialek Ngapak Kabupaten Banyumas.',
 } = Astro.props;
 ---
 
@@ -34,11 +34,11 @@ const {
       rel="stylesheet"
     />
   </head>
-  <body class="flex min-h-screen flex-col bg-rice-paper text-charcoal antialiased">
+  <body data-page={Astro.url.pathname.split("/").filter(Boolean)[0] ?? "beranda"} class="flex min-h-screen flex-col bg-rice-paper text-charcoal antialiased">
     <!-- Top Scroll Progress Indicator -->
     <div
       id="scroll-progress-bar"
-      class="pointer-events-none fixed top-0 left-0 z-[90] h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-primary via-tertiary to-secondary"
+      class="pointer-events-none fixed top-0 left-0 z-[90] h-[3px] w-full origin-left scale-x-0 bg-primary"
       aria-hidden="true"
     ></div>
 
@@ -144,7 +144,7 @@ const {
           return (
             htmlEl.offsetParent !== null &&
             !el.matches('#hero-3d-title, #budaya-modal *, #quiz-result-panel *, #quiz-question') &&
-            !el.closest('#hero-3d-title') &&
+            !el.closest('#hero-section') &&
             !el.closest('#journey-track') &&
             !el.parentElement?.closest('article') &&
             !el.parentElement?.closest('#kamus-book-wrapper') &&

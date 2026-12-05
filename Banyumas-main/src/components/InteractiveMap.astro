@@ -2,11 +2,14 @@
 import wisataData from '../data/wisata.json';
 import kulinerData from '../data/kuliner.json';
 
+import lokasiPeta from '../data/lokasi-peta.json';
+
 const mapPoints = [
+  ...lokasiPeta,
   ...wisataData.map((w) => ({
     id: w.id,
     nama: w.nama,
-    kategori: w.kategori,
+    kategori: w.id.startsWith('curug-') ? 'curug' : w.kategori,
     tipe: 'wisata' as const,
     zona: w.zonaAlur,
     lokasi: w.lokasi,
@@ -41,24 +44,7 @@ const mapPoints = [
 <div class="relative overflow-hidden rounded-2xl border border-sandstone bg-surface">
   <!-- Map Legend & Mobile Lock Control -->
   <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sandstone bg-rice-paper px-4 py-3 text-xs">
-    <div class="flex flex-wrap items-center gap-4">
-      <span class="flex items-center gap-1.5 font-semibold text-charcoal">
-        <span class="h-3 w-3 rounded-full bg-primary inline-block"></span>
-        Wisata Alam
-      </span>
-      <span class="flex items-center gap-1.5 font-semibold text-charcoal">
-        <span class="h-3 w-3 rounded-full bg-tertiary inline-block"></span>
-        Sejarah
-      </span>
-      <span class="flex items-center gap-1.5 font-semibold text-charcoal">
-        <span class="h-3 w-3 rounded-full bg-primary-dark inline-block"></span>
-        Ikon Kota
-      </span>
-      <span class="flex items-center gap-1.5 font-semibold text-charcoal">
-        <span class="h-3 w-3 rounded-full bg-secondary inline-block"></span>
-        Sentra Kuliner
-      </span>
-    </div>
+    <span class="font-semibold text-primary">Lokasi di Banyumas</span>
 
     <button
       id="toggle-map-drag"
@@ -78,11 +64,25 @@ const mapPoints = [
     data-lenis-prevent
     class="relative h-[380px] min-h-[380px] w-full sm:h-[460px] sm:min-h-[460px] z-10 bg-sandstone/30"
     data-points={JSON.stringify(mapPoints)}
-    aria-label="Peta interaktif wisata dan kuliner Kabupaten Banyumas"
+    aria-label="Peta wisata, hotel, dan curug di Banyumas"
   ></div>
 </div>
 
 <style is:global>
+  .pin-face {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#17563f;color:white;border:2px solid white;font:700 17px/1 system-ui;box-shadow:0 2px 6px #193e3450;}
+  .ngapak-map-pin:is(:focus-visible,:hover) .pin-face {background:#0b3929;outline:2px solid #17563f;}
+  .place-popup {padding:14px;color:#183a2c;}
+  .place-popup img {width:100%;height:92px;object-fit:cover;border-radius:8px;margin-bottom:7px;}
+  .place-popup small {font-weight:750;text-transform:uppercase;}
+  .place-popup h3 {font:bold 18px/1.2 Georgia,serif;margin:4px 12px 6px 0;}
+  .place-popup p {margin:5px 0 9px;}
+  .place-popup button,.place-popup a {display:inline-block;background:#19583f;color:white;padding:8px 14px;border-radius:20px;cursor:pointer;}
+  @media(prefers-reduced-motion:no-preference) {
+    .pin-face {animation:pin-arrive .32s ease-out;transition:scale .18s;}
+    .ngapak-map-pin:is(:hover,:focus-visible) .pin-face {scale:1.14;}
+    .place-popup {animation:pin-arrive .22s ease-out;}
+    @keyframes pin-arrive {from {opacity:.35;translate:0 -6px;} to {opacity:1;translate:0 0;}}
+  }
   .custom-leaflet-popup .leaflet-popup-content-wrapper {
     border-radius: 16px;
     padding: 0;
@@ -120,17 +120,18 @@ const mapPoints = [
     id: string;
     nama: string;
     kategori: string;
-    tipe: 'wisata' | 'kuliner';
-    zona: string;
+    tipe?: 'wisata' | 'kuliner';
+    sumber?: string;
+    zona?: string;
     lokasi: string;
     lat: number;
     lng: number;
-    jamBuka: string;
-    tiket: string;
-    durasiJam: number;
+    jamBuka?: string;
+    tiket?: string;
+    durasiJam?: number;
     ringkasan: string;
-    image: string;
-    imageAlt: string;
+    image?: string;
+    imageAlt?: string;
   }
 
   const mapEl = document.getElementById('banyumas-map');
@@ -157,29 +158,51 @@ const mapPoints = [
       new ResizeObserver(() => map.invalidateSize()).observe(mapEl);
     }
 
-    const colorMap: Record<string, string> = {
-      alam: '#1b4d3e',
-      sejarah: '#c89b3c',
-      'ikon-kota': '#103127',
-      kuliner: '#8c5332',
-    };
-
-    const labelMap: Record<string, string> = {
-      alam: 'Wisata Alam',
-      sejarah: 'Sejarah',
-      'ikon-kota': 'Ikon Kota',
-      kuliner: 'Kuliner',
-    };
-
-    function createPinIcon(kategori: string) {
-      const color = colorMap[kategori] || '#1b4d3e';
+    const labels: Record<string,string> = { alam:'Alam', sejarah:'Sejarah', 'ikon-kota':'Ikon Kota', kuliner:'Kuliner', hotel:'Hotel', curug:'Curug' };
+    const symbols: Record<string,string> = { alam:'?', sejarah:'?', 'ikon-kota':'?', kuliner:'?', hotel:'H', curug:'?' };
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    function createPinIcon(category: string) {
       return L.divIcon({
         className: 'ngapak-map-pin',
-        html: `<div style="width:28px;height:28px;border-radius:9999px;background:${color};border:3px solid #ffffff;box-shadow:0 4px 12px rgba(36,32,29,0.3);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:9999px;background:#ffffff;"></div></div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-        popupAnchor: [0, -14],
+        html: '<span class="pin-face" aria-hidden="true">' + (symbols[category] || '?') + '</span>',
+        iconSize: [32,32], iconAnchor: [16,16], popupAnchor: [0,-16],
       });
+    }
+
+    function makePopup(p: MapPoint) {
+      const box = document.createElement('div');
+      box.className = 'place-popup';
+      const category = document.createElement('small');
+      category.textContent = labels[p.kategori];
+      const name = document.createElement('h3');
+      name.textContent = p.nama;
+      const address = document.createElement('p');
+      address.textContent = p.lokasi;
+      if (p.image) {
+        const photo = document.createElement('img');
+        photo.src = p.image;
+        photo.alt = p.imageAlt || p.nama;
+        box.append(photo);
+      }
+      const detail = document.createElement('p');
+      detail.textContent = p.sumber ? p.ringkasan : [p.jamBuka,p.tiket].filter(Boolean).join(' ? ');
+      box.append(category,name,address,detail);
+      if (p.sumber) {
+        const source = document.createElement('a');
+        source.href = p.sumber;
+        source.textContent = 'Informasi tempat';
+        box.append(source);
+      }
+      if (p.tipe) {
+        const add = document.createElement('button');
+        add.type = 'button';
+        add.textContent = 'Tambah ke Itinerary';
+        add.addEventListener('click', () => window.dispatchEvent(new CustomEvent('ngapak:add-itinerary', {
+          detail: { id:p.id, nama:p.nama, tipe:p.tipe, lokasi:p.zona, durasiJam:p.durasiJam }
+        })));
+        box.append(add);
+      }
+      return box;
     }
 
     const markerLayer = L.layerGroup().addTo(map);
@@ -191,36 +214,15 @@ const mapPoints = [
 
       const filtered = points.filter((p) => {
         if (filterCat === 'semua') return true;
-        return p.kategori === filterCat;
+        return p.kategori === filterCat || (filterCat === 'alam' && p.kategori === 'curug');
       });
 
+      if (filtered.length) {
+        map.fitBounds(L.latLngBounds(filtered.map(p => L.latLng(p.lat, p.lng))), { padding:[32,32], maxZoom:15, animate:motion.matches && mapEl?.dataset.ready === 'true' });
+      }
       filtered.forEach((p) => {
-        const badgeColor = colorMap[p.kategori] || '#1b4d3e';
-        const badgeLabel = labelMap[p.kategori] || p.kategori;
-
-        const popupHtml = `
-          <div style="background:#ffffff;color:#24201d;">
-            <div style="position:relative;height:120px;background:#e7dfd5;overflow:hidden;">
-              <img src="${p.image}" alt="${p.imageAlt}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-              <span style="position:absolute;top:10px;left:10px;background:${badgeColor};color:#ffffff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:9999px;">${badgeLabel}</span>
-            </div>
-            <div style="padding:14px;">
-              <p style="margin:0;font-size:11px;font-weight:600;color:#8c5332;">${p.zona}</p>
-              <h3 style="margin:4px 0 6px;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;line-height:1.25;">${p.nama}</h3>
-              <p style="margin:0 0 10px;font-size:12px;color:#665e57;line-height:1.4;">${p.jamBuka} • ${p.tiket}</p>
-              <button
-                type="button"
-                onclick="window.dispatchEvent(new CustomEvent('ngapak:add-itinerary', { detail: { id: '${p.id}', nama: '${p.nama.replace(/'/g, "\\'")}', tipe: '${p.tipe}', lokasi: '${p.zona.replace(/'/g, "\\'")}', durasiJam: ${p.durasiJam} } }))"
-                style="width:100%;background:#1b4d3e;color:#ffffff;border:none;border-radius:9999px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;"
-              >
-                + Tambah ke Itinerary
-              </button>
-            </div>
-          </div>
-        `;
-
-        const marker = L.marker([p.lat, p.lng], { icon: createPinIcon(p.kategori) })
-          .bindPopup(popupHtml, { className: 'custom-leaflet-popup' })
+        const marker = L.marker([p.lat,p.lng], { icon:createPinIcon(p.kategori), title:p.nama, alt:p.nama })
+          .bindPopup(() => makePopup(p), { className:'custom-leaflet-popup', maxHeight:240 })
           .addTo(markerLayer);
 
         markerById.set(p.id, marker);
@@ -230,7 +232,8 @@ const mapPoints = [
     // Initial render
     const initialParams = new URLSearchParams(window.location.search);
     const initialCat = initialParams.get('kategori') || 'semua';
-    renderMarkers(initialCat);
+    renderMarkers(points.some(p => p.kategori === initialCat) ? initialCat : 'semua');
+    mapEl.dataset.ready = 'true';
 
     // Listen to category filter updates
     window.addEventListener('ngapak:filter-wisata', ((e: CustomEvent<{ kategori: string }>) => {
@@ -239,12 +242,12 @@ const mapPoints = [
 
     // Listen to card "Lihat di Peta" focus requests
     window.addEventListener('ngapak:focus-map', ((e: CustomEvent<{ id: string; lat: number; lng: number }>) => {
-      map.setView([e.detail.lat, e.detail.lng], 14, { animate: true });
+      map.setView([e.detail.lat, e.detail.lng], 14, { animate: motion.matches });
       const marker = markerById.get(e.detail.id);
       if (marker) {
         setTimeout(() => marker.openPopup(), 300);
       }
-      mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      mapEl.scrollIntoView({ behavior: motion.matches ? 'smooth' : 'instant', block: 'center' });
     }) as EventListener);
 
     // Mobile drag lock toggle

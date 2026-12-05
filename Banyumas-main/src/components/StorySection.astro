@@ -92,13 +92,6 @@ const journeySteps = [
       <!-- Winding River / Path SVG -->
       <div class="relative h-10 w-full">
         <svg class="h-full w-full overflow-visible" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="serayu-flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="var(--color-primary)" />
-              <stop offset="55%" stop-color="var(--color-primary-light, #2d6a4f)" />
-              <stop offset="100%" stop-color="var(--color-secondary)" />
-            </linearGradient>
-          </defs>
           <!-- Base track -->
           <path
             d="M 20,22 C 140,8 220,34 340,20 C 460,6 540,34 660,20 C 780,6 860,32 980,18"
@@ -113,7 +106,7 @@ const journeySteps = [
             id="journey-progress-path"
             d="M 20,22 C 140,8 220,34 340,20 C 460,6 540,34 660,20 C 780,6 860,32 980,18"
             fill="none"
-            stroke="url(#serayu-flow-grad)"
+            stroke="var(--color-primary)"
             stroke-width="4.5"
             stroke-linecap="round"
           />

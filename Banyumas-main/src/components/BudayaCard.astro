@@ -21,7 +21,7 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<article
+<article id={item.slug}
   class="budaya-card group flex flex-col rounded-2xl border border-sandstone bg-surface p-3 shadow-subtle transition-all duration-300 hover:shadow-elevated"
   data-kategori={item.kategori}
 >

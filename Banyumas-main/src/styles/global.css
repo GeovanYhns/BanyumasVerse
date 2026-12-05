@@ -62,3 +62,21 @@
     color: var(--color-surface);
   }
 }
+
+/* Each page carries its own palette through the sections, controls and footer. */
+@media screen {
+  body[data-page] { --accent:#205c43; }
+  #main-content { background-color:#f2f7f2; }
+  #main-content > section:nth-of-type(3) { background-color:#e5f0e7; }
+  #main-content article[id] {scroll-margin-top:6rem;}
+  #main-content article[id]:target {outline:3px solid var(--accent);outline-offset:3px;}
+  body > header [aria-current=page] {background:var(--accent);color:white;}
+  body > footer { border-color:#67947b; background-color:#133c2d; }
+  #main-content :is(button,a,summary,select,input):focus-visible,header a:focus-visible,footer a:focus-visible {outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 3px white;}
+  #main-content :where(article,.entry):is(:hover,:focus-within) {border-color:color-mix(in srgb,var(--accent) 67%,white);}
+  @media (prefers-reduced-motion:no-preference) {
+    :is(header,footer) a:hover {text-decoration:underline;text-underline-offset:.28em;}
+    #main-content :where(button:not(:disabled),summary):active {scale:.98;}
+  }
+}
+

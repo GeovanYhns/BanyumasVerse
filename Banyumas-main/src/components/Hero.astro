@@ -1,132 +1,134 @@
 ---
+const scenes = [
+  { category: 'Wisata', title: 'Lereng Slamet', image: '/images/wisata/hero-bg-purwokerto.webp', alt: 'Panorama pegunungan dan permukiman di Banyumas', href: '/wisata', link: 'Jelajahi wisata', color: '#ceedcc', ink: '#174e47', glow: '#329680' },
+  { category: 'Budaya', title: 'Ebeg Banyumasan', image: '/images/budaya/ebeg-banyumasan.webp', alt: 'Pertunjukan Ebeg Banyumasan', href: '/budaya', link: 'Telusuri budaya', color: '#daecca', ink: '#204e36', glow: '#bd667a' },
+  { category: 'Kuliner', title: 'Sroto Sokaraja', image: '/images/kuliner/soto-sokaraja.webp', alt: 'Hidangan sroto khas Sokaraja', href: '/kuliner', link: 'Cicipi kuliner', color: '#c5e7d2', ink: '#285745', glow: '#cb7541' },
+];
 ---
 
-<section
-  id="hero-section"
-  class="relative overflow-hidden bg-[#143829] text-rice-paper"
->
-  <!-- Layer 0 (Deep Background): Vibrant Panoramic Gunung Slamet, Kota, Mobil & Sawah -->
-  <div
-    id="hero-bg-parallax"
-    class="pointer-events-none absolute -inset-y-10 inset-x-0 z-0 overflow-hidden"
-    aria-hidden="true"
-  >
-    <img
-      src="/images/wisata/hero-bg-purwokerto.webp"
-      alt=""
-      class="h-full w-full object-cover object-center opacity-75 saturate-125 contrast-105 scale-105"
-    />
-    <!-- Rich Emerald & Warm Sunset Silhouette Gradient Overlay -->
-    <div
-      class="absolute inset-0 bg-gradient-to-b from-[#143829]/70 via-[#143829]/25 to-[#143829]/95"
-    ></div>
-    <div
-      class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(212,175,55,0.18)_0%,rgba(20,56,41,0.35)_55%,rgba(20,56,41,0.9)_100%)]"
-    ></div>
-  </div>
-
-  <div
-    id="hero-3d-stage"
-    class="relative mx-auto max-w-6xl px-4 py-9 text-center lg:px-8 lg:py-14 [perspective:1200px]"
-  >
-    <div class="relative z-10 select-none">
-      <h1
-        id="hero-3d-title"
-        class="font-display text-[clamp(2rem,9.8vw,7.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#D4AF37] uppercase transition-transform duration-300 ease-out [text-shadow:0_2px_3px_rgba(0,0,0,0.4)] lg:[text-shadow:0_2px_0_#8c5332,0_5px_0_#59341e,0_10px_0_#0c241a,0_20px_34px_rgba(0,0,0,0.55)]"
-      >
-        Ngapak Bae
-      </h1>
-
-        <div class="mt-3 flex justify-center">
-        <p class="max-w-[48ch] text-balance text-xs font-semibold leading-relaxed tracking-[0.14em] text-rice-paper uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
-          Dirangkum untuk para penjelajah, pecinta budaya &amp; pemburu rasa otentik.
-        </p>
-      </div>
+<section id="hero-section" aria-labelledby="hero-3d-title">
+  <div class="sunlight" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="intro">
+      <p class="greeting">Sugeng rawuh, sedulur!</p>
+      <h1 id="hero-3d-title">Ngapak <em>Bae.</em></h1>
+      <p class="tagline">Dari lereng Slamet sampai Serayu</p>
+      <p class="description">Kenali seni rakyat Banyumas, cicipi kuliner khasnya, dan temukan tempat singgah untuk perjalananmu.</p>
+      <div class="actions"><a href="/wisata">Peta &amp; Wisata <span aria-hidden="true">↗</span></a><a href="/itinerary">Susun Itinerary</a></div>
     </div>
-
-    <div class="relative z-20 mx-auto mt-7 grid max-w-3xl justify-items-center gap-6 lg:mt-10 lg:gap-8">
-        <div class="flex w-full flex-col items-center gap-5">
-        <div class="drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]">
-          <p class="text-balance font-display text-2xl font-bold leading-[1.1] tracking-tight text-[#D4AF37] uppercase lg:text-4xl">
-            Dari Lereng Slamet Sampai Serayu
-          </p>
-          <p class="mx-auto mt-3 max-w-[48ch] text-pretty text-base leading-relaxed text-rice-paper/95">
-            <em>Sugeng rawuh, sedulur!</em> Temukan kehangatan watak <em>cablaka</em>, seni rakyat
-            yang membumi, dan kuliner otentik Kabupaten Banyumas.
-          </p>
-        </div>
-
-        <div class="flex w-full flex-wrap justify-center gap-2 lg:gap-3">
-          <a
-            href="/wisata"
-            class="inline-flex min-h-[46px] items-center justify-center gap-1 lg:gap-2 rounded-full bg-[#D4AF37] px-3 lg:px-6 py-2.5 text-sm font-bold text-[#143829] transition-colors hover:bg-[#e5c158]"
-          >
-            <span>Peta & Wisata</span>
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
+    <div class="gallery">
+      <div class="stack">
+        {scenes.map((scene, index) => (
+          <a class="postcard" href={scene.href} hidden={index !== 0} style={`--paper: ${scene.color}`}>
+            <img src={scene.image} alt={scene.alt} width="800" height="560" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+            <div class="caption"><div><small>{scene.link}</small><strong>{scene.title}</strong></div><span aria-hidden="true">↗</span></div>
           </a>
-          <a
-            href="/itinerary"
-            class="inline-flex min-h-[46px] items-center justify-center gap-1 lg:gap-2 rounded-full border border-rice-paper/35 bg-[#143829]/75 px-3 lg:px-5 py-2.5 text-sm font-semibold text-rice-paper backdrop-blur-xs transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
-          >
-            <span>Susun Itinerary</span>
-          </a>
-        </div>
+        ))}
       </div>
-
-        <div class="border-t border-rice-paper/30 px-2 pt-4 drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]">
-        <div>
-          <p class="text-balance font-display text-2xl font-bold leading-[1.1] tracking-tight text-[#D4AF37] uppercase lg:text-4xl">
-            Budaya Bercerita
-          </p>
-          <p class="mt-2.5 text-xs font-medium tracking-wider text-rice-paper/90 uppercase">
-            8 Warisan Budaya • 6 Kuliner • 8 Destinasi
-          </p>
-        </div>
+      <div class="choices" role="group" aria-label="Pilih tema kartu penjelajahan">
+        {scenes.map((scene, index) => (
+          <button type="button" data-ink={scene.ink} data-glow={scene.glow} data-paper={scene.color} aria-pressed={index === 0 ? 'true' : 'false'}>{scene.category}</button>
+        ))}
       </div>
+      <span class="sr-only" aria-live="polite" id="scene-status"></span>
     </div>
   </div>
 </section>
 
-<script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const stage = document.getElementById('hero-3d-stage');
-  const title = document.getElementById('hero-3d-title');
-  const bgParallax = document.getElementById('hero-bg-parallax');
-  const heroSection = document.getElementById('hero-section');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (!prefersReduced) {
-    if (bgParallax && heroSection) {
-      gsap.to(bgParallax, {
-        y: 36,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroSection,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }
-
-    if (stage && title && window.matchMedia('(pointer: fine)').matches) {
-      stage.addEventListener('mousemove', (e) => {
-        const rect = stage.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-
-        title.style.transform = `translate3d(${-x * 12}px, ${-y * 7}px, 0)`;
-      });
-
-      stage.addEventListener('mouseleave', () => {
-        title.style.transform = 'translate3d(0, 0, 0)';
-      });
-    }
+<style>
+  #hero-section {
+    --ink: #174e47; --glow: #329680; --paper: #ceedcc;
+    isolation: isolate; position: relative; overflow: hidden; color: #fff9ec;
+    background-color: var(--ink);
   }
+  #hero-section::after {
+    content: ''; position: absolute; inset: auto 0 0; height: 7px;
+    background: #8fbd9e;
+  }
+  .sunlight { position: absolute; z-index: -1; width: min(65vw, 55rem); aspect-ratio: 1; right: -12%; top: -48%; border-radius: 50%; opacity: .28; border: 2px solid #a4c9ac; }
+  .hero-content { max-width: 78rem; margin: auto; padding: clamp(3rem,6vw,6rem) clamp(1.35rem,5vw,4.5rem); display: grid; align-items: center; grid-template-columns: 1.08fr 1fr; gap: clamp(2rem,6vw,6rem); }
+  .intro { min-width: 0; }
+  .greeting,.caption small { text-transform: uppercase; font-weight: 800; font-size: .74rem; letter-spacing: .17em; }
+  .greeting { color: var(--paper); }
+  h1 { font: 700 clamp(4.5rem,7.8vw,7.6rem)/1.02 var(--font-display); letter-spacing: -.065em; margin: .65rem 0 1rem; }
+  h1 em { color: var(--paper); white-space: nowrap; }
+  .tagline { font: 600 clamp(1.35rem,2.2vw,2rem)/1.25 var(--font-display); }
+  .description { margin-top: .85rem; max-width: 43ch; line-height: 1.65; color: #f5f3e8; }
+  .actions,.choices { display: flex; flex-wrap: wrap; gap: .62rem; }
+  .actions { margin-top: 1.6rem; }
+  .actions a,.choices button { min-height: 44px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .actions a { padding: .7rem 1.2rem; border: 1px solid #fff7df94; }
+  .actions a:first-child { background: var(--paper); border-color: transparent; color: #262526; gap: .8rem; }
+  .actions a:hover,.choices button:hover { box-shadow: inset 0 0 0 2px currentColor; }
+  .gallery { min-width: 0; justify-self: center; width: min(100%, 28rem); }
+  .stack { position: relative; margin: .75rem .75rem 0; transform: perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)); }
+  .stack::before,.stack::after { content: ''; position: absolute; inset: 0; border-radius: 9px; pointer-events: none; }
+  .stack::before { background: #74a389; transform: rotate(-6deg); }
+  .stack::after { background: #aedbca; transform: rotate(4deg); }
+  .postcard { position: relative; display: block; z-index: 1; padding: .55rem; border-radius: 9px; background: #fff8e8; color: #183c35; box-shadow: 0 12px 26px #062d383a; }
+  .postcard[hidden] { display: none; }
+  .postcard img { display: block; width: 100%; aspect-ratio: 1.65; height: auto; object-fit: cover; border-radius: 4px; }
+  .caption { display: flex; justify-content: space-between; align-items: center; padding: .9rem .7rem .45rem; gap: 8px; }
+  .caption small { font-size: .64rem; }
+  .caption strong { display: block; font: 700 clamp(1.4rem,2.4vw,2rem)/1.15 var(--font-display); }
+  .caption span { background: var(--paper); border-radius: 50%; width: 2.45rem; height: 2.45rem; display: grid; place-items: center; font-size: 1.4rem; }
+  .choices { display: none; margin-top: 1.65rem; justify-content: center; }
+  .gallery[data-ready] .choices { display: flex; }
+  .choices button { padding: .35rem .95rem; border: 1px solid #fff8db82; cursor: pointer; font-size: .85rem; color: #fff8e9; }
+  .choices button[aria-pressed="true"] { color: #153d33; background: #fff8e9; }
+  #hero-section :is(a,button):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (max-width: 760px) {
+    .hero-content { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.25rem; }
+    h1 { font-size: clamp(3.6rem,12vw,5rem); }
+    .gallery { width: min(94%,25rem); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #hero-section { transition: background-color .48s ease; }
+    .intro > * { animation: rise .65s both; }
+    .intro h1 { animation-delay: .07s; }
+    .tagline,.description { animation-delay: .13s; }
+    .actions { animation-delay: .2s; }
+    .stack { transition: transform .2s ease-out; }
+    .postcard { animation: unfold .55s cubic-bezier(.2,.76,.28,1) both; }
+    .sunlight { animation: sunlight-enter 1.3s ease-out both; }
+    .actions a,.choices button,.caption span { transition: transform .2s ease,background-color .2s; }
+    .actions a:active,.choices button:active { transform: scale(.95); }
+    .postcard:is(:hover,:focus-visible) .caption span { transform: translate(2px,-2px) rotate(7deg); }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes unfold { from { opacity: .35; transform: translateY(12px) rotate(-4deg) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes sunlight-enter { from { transform: translate(5%, -3%) scale(.88); opacity: 0; } }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('#hero-section')!;
+  const gallery = hero.querySelector<HTMLElement>('.gallery')!;
+  const stack = gallery.querySelector<HTMLElement>('.stack')!;
+  const buttons = [...gallery.querySelectorAll<HTMLButtonElement>('.choices button')];
+  const cards = [...stack.querySelectorAll<HTMLAnchorElement>('.postcard')];
+  const status = gallery.querySelector<HTMLElement>('#scene-status')!;
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+      cards.forEach((card, i) => { card.hidden = i !== index; });
+      for (const key of ['ink', 'glow', 'paper']) hero.style.setProperty('--' + key, button.dataset[key]!);
+      status.textContent = cards[index].querySelector('strong')!.textContent;
+    });
+  });
+  gallery.dataset.ready = 'true';
+  const canTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  stack.addEventListener('pointermove', event => {
+    if (!canTilt.matches || event.pointerType !== 'mouse') return;
+    const box = stack.getBoundingClientRect();
+    stack.style.setProperty('--tilt-x', ((event.clientX - box.left) / box.width * 6 - 3) + 'deg');
+    stack.style.setProperty('--tilt-y', (3 - (event.clientY - box.top) / box.height * 6) + 'deg');
+  });
+  function resetTilt() {
+    stack.style.removeProperty('--tilt-x');
+    stack.style.removeProperty('--tilt-y');
+  }
+  stack.addEventListener('pointerleave', resetTilt);
+  canTilt.addEventListener('change', resetTilt);
 </script>
+
