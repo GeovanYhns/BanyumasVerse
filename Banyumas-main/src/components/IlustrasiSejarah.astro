@@ -1,0 +1,42 @@
+﻿---
+const labels = ['Pendopo di lembah sungai', 'Empat permukiman di tepian sungai', 'Kantor karesidenan', 'Buku simpan pinjam dan uang logam', 'Pendopo dan gerobak pengangkut kayu', 'Merah Putih dan buku pelajar', 'Lembar undang-undang dan pena', 'Deretan bangunan Kota Lama'];
+---
+<figure class="plate">
+<svg viewBox="0 0 420 270" role="img" aria-labelledby="scene-title" preserveAspectRatio="xMidYMid meet">
+<title id="scene-title">{labels[0]}</title>
+<defs>
+  <g id="hs-joglo">
+    <path fill="#ead5a6" d="M-68 0H68V47H-68z"/><path fill="#424a39" d="M-60 2h7v43h-7zm38 0h7v43h-7zm39 0h7v43h-7zm37 0h7v43h-7z"/>
+    <path fill="#9e532f" d="M-84 2l47-20 25-29h24l25 29L84 2z"/><path fill="#bd7946" d="M-84 2l47-20h74L84 2z"/><path fill="#75442e" d="M-84 2H84v5H-84z"/><path fill="#e4af72" d="M-39-18l27-31h24l27 31-30-25H-9z"/>
+    <path fill="#ab9064" d="M-74 45H74v5H-74zm-5 6H79v4H-79z"/>
+  </g>
+  <g id="hs-office">
+    <path fill="#e6bf83" d="M-81-30H81v75H-81z"/><path fill="#9d5339" d="M-91-28l18-30H73l18 30z"/><path fill="#fbdda6" d="M-35-21L0-49l35 28z"/><path fill="#f4d9a7" d="M-31-22h62v67h-62z"/>
+    {[-65,-44,43,64].map(x=><path transform={`translate(${x} 0)`} fill="#486259" d="M-6 3a6 6 0 0 1 12 0v17H-6z"/>)}
+    <path fill="#41524b" d="M-10 45V7a10 10 0 0 1 20 0v38z"/><circle cy="-29" r="5" fill="#9d6848"/><path fill="#aa895c" d="M-85 45H85v5H-85z"/>
+  </g>
+  <g id="hs-book"><path fill="#77503c" d="M-70-28q32-9 70 2 34-12 70-2v69q-36-6-70 4-36-10-70-4z"/><path fill="#ffedc4" d="M-65-34q34-6 65 5 32-11 65-5v68q-36-7-65 4-29-11-65-4z"/><path fill="none" stroke="#b89a67" stroke-width="2" d="M0-29v66m-54-54q20-2 42 5m-42 6q20-2 42 5m-42 5q18 0 35 5m29-19q22-7 42-5m-42 16q22-7 42-5"/></g>
+  <g id="hs-tree"><path fill="#504c35" d="M-3-40h6v46h-6z"/><path fill="#3e6850" d="M0-79q-17 2-17 20-16 11-9 26 7 12 26 8 19 5 25-10 4-14-8-22Q17-76 0-79z"/><path stroke="#76916b" fill="none" d="M0-67v51m0-22-12-10m12 0 9-8"/></g>
+</defs>
+<rect width="420" height="270" fill="#f1e4c7"/><circle cx="333" cy="59" r="27" fill="#dfa35b"/>
+<g class="ridge"><path fill="#b7c4a4" d="M-15 150L61 90l26 14 60-67 21 12 21 26 20 10 44 36 54-40 26 14 38-24 61 55v53H-15z"/><path fill="#d4d5b7" d="m80 109 67-72 21 12 21 26-38-22-13 13-3-8z"/><path fill="#90aa89" d="M-12 135q64-45 132-13t141-7q77-39 175 3v53H-12z"/></g>
+<path fill="var(--tone)" d="M0 153q90-28 192-10t228-10v137H0z"/><path fill="#a0c5b7" d="M0 178q71-19 155-1t154 4q-44 19-140 13t-113 18q-16 11 37 19l112 15q72 10 98 24H166q-33-10-98-17T0 236z"/>
+<use href="#hs-tree" transform="translate(39 170) scale(.78)"/><use href="#hs-tree" transform="translate(377 162) scale(.57)"/>
+{labels.map((label,i)=><g class="subject" data-scene={i} data-description={label} data-active={String(i===0)}>
+  {i===0 && <use href="#hs-joglo" transform="translate(216 128) scale(1.05)"/>}
+  {i===1 && [[119,129,.43],[194,112,.42],[299,133,.49],[211,161,.59]].map(([x,y,s])=><use href="#hs-joglo" transform={`translate(${x} ${y}) scale(${s})`}/>)}
+  {i===2 && <use href="#hs-office" transform="translate(214 125)"/>}
+  {i===3 && <g><use href="#hs-book" transform="translate(200 127) rotate(-7)"/>{[0,1,2,3].map(n=><ellipse cx="268" cy={166-n*5} rx="23" ry="7" fill="#e4ae56" stroke="#916334" stroke-width="2"/>)}</g>}
+  {i===4 && <g><use href="#hs-joglo" transform="translate(177 129) scale(.77)"/><g transform="translate(270 160)" stroke="#634733" stroke-width="4"><path d="M-31 0H31l19-11" fill="none"/><path d="M-28-5h55m-53-6h52m-45-6h37" stroke="#bf844e"/><circle cy="5" r="9" fill="#dabc82"/></g></g>}
+  {i===5 && <g><path stroke="#5a4836" stroke-width="5" d="M185 62v111"/><path fill="#b64f3b" d="M188 62q24-12 48 0t44-2v18q-20 13-44 2t-48 0z"/><path fill="#fff9e9" d="M188 80q24-12 48 0t44-2v18q-20 13-44 2t-48 0z"/><use href="#hs-book" transform="translate(219 154) scale(.64)"/></g>}
+  {i===6 && <g><use href="#hs-book" transform="translate(203 129) scale(1.1)"/><circle cx="243" cy="145" r="11" fill="#b9573e"/><path fill="#53513c" d="m228 136 38-64 7 4-39 62-9 7z"/><path fill="#d7a651" d="m266 72 4-7 7 4-4 7z"/></g>}
+  {i===7 && <g><use href="#hs-joglo" transform="translate(109 141) scale(.49)"/><use href="#hs-office" transform="translate(299 140) scale(.61)"/><use href="#hs-office" transform="translate(203 131) scale(.83)"/></g>}
+</g>)}
+<g fill="none" stroke="#e6efe2" stroke-width="2" stroke-linecap="round"><path d="M15 197q15-4 29-4m66 46 32 4m-13-58 24 1m-66 47 12 2"/></g>
+<path fill="#284d40" d="M0 252q25 4 42 18H0zm420-57q-28 4-50 20 17-3 27-1-25 7-44 22 20-6 28-5-22 9-35 23l-38 16h112z"/>
+</svg>
+</figure>
+<style>
+.plate{margin:0;align-self:center;width:100%;overflow:hidden;border-radius:1rem;background:#f1e4c7}.plate svg{width:100%;height:auto;display:block}.subject{opacity:0;transform:translateY(5px)}.subject[data-active=true]{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){.subject{transition:opacity .32s ease,transform .45s ease-out}.ridge{transition:transform .6s ease;transform-origin:center}.plate:hover .ridge{transform:scale(1.035)}}
+</style>
