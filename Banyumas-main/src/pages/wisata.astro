@@ -62,6 +62,7 @@ const filters = [
     <!-- Destination Grid -->
     <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
       {lokasiPeta.map(item => <article class="wisata-card flex flex-col items-start gap-3 rounded-2xl border border-sandstone bg-surface p-5" data-kategori={item.kategori}>
+        <figure class="w-full"><img src={item.image} alt={item.imageAlt} loading="lazy" width="800" height="480" class="aspect-[5/3] w-full rounded-xl object-cover" /><figcaption class="mt-1 text-xs text-river-stone">{item.imageAlt} ? <a class="underline" href={'/referensi/#foto-' + item.id}>{item.photoAuthor}</a></figcaption></figure>
         <span class="text-xs font-bold uppercase text-primary">{item.kategori}</span>
         <h2 class="font-display text-xl font-bold">{item.nama}</h2>
         <p class="text-sm">{item.ringkasan}</p><p class="text-sm text-river-stone">{item.lokasi}</p>
@@ -163,7 +164,7 @@ const filters = [
     if (exists) {
       window.dispatchEvent(
         new CustomEvent('ngapak:toast', {
-          detail: { message: `${detail.nama} sudah ada di Itinerary rika.`, type: 'info' },
+          detail: { message: `${detail.nama} sudah ada di Jelajah rika.`, type: 'info' },
         })
       );
       return;
@@ -182,7 +183,7 @@ const filters = [
 
     window.dispatchEvent(
       new CustomEvent('ngapak:toast', {
-        detail: { message: `${detail.nama} ditambahkan ke Hari 1 Itinerary!`, type: 'success' },
+        detail: { message: `${detail.nama} ditambahkan ke Hari 1 Jelajah!`, type: 'success' },
       })
     );
   }

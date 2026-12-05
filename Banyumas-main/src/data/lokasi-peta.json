@@ -7,7 +7,12 @@
     "lat": -7.41546,
     "lng": 109.23878,
     "ringkasan": "Pilihan untuk keluarga dengan kolam renang, area anak, dan restoran atap.",
-    "sumber": "https://javaheritagehotel.com/"
+    "sumber": "https://javaheritagehotel.com/",
+    "image": "/images/wisata/slamet-purwokerto.webp",
+    "imageAlt": "Panorama kota: Gunung Slamet dari Stasiun Purwokerto",
+    "photoAuthor": "Tyo Satriany",
+    "photoLicense": "4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Gunung_Slamet_dari_Stasiun_Purwokerto.jpg"
   },
   {
     "id": "aston-purwokerto",
@@ -17,7 +22,12 @@
     "lat": -7.417274,
     "lng": 109.244864,
     "ringkasan": "Pilihan untuk perjalanan bisnis dengan ruang pertemuan dan ballroom.",
-    "sumber": "https://sisparnas.kemenpar.go.id/p/19126"
+    "sumber": "https://sisparnas.kemenpar.go.id/p/19126",
+    "image": "/images/wisata/aston-purwokerto.webp",
+    "imageAlt": "Hotel Aston Imperium Purwokerto, 2014",
+    "photoAuthor": "Nur Cholis",
+    "photoLicense": "3.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hotel_Aston_Imperium_Purwokerto_-_panoramio_(1).jpg"
   },
   {
     "id": "curug-bayan",
@@ -27,7 +37,12 @@
     "lat": -7.32462,
     "lng": 109.21825,
     "ringkasan": "Air terjun di Desa Ketenger, dekat kawasan wisata Baturraden.",
-    "sumber": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-bayan"
+    "sumber": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-bayan",
+    "image": "/images/wisata/curug-bayan.webp",
+    "imageAlt": "Curug Bayan, 2026",
+    "photoAuthor": "Medelam",
+    "photoLicense": "4.0",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Curug_Bayan_(2026)_01.jpg"
   },
   {
     "id": "curug-telu",
@@ -37,6 +52,11 @@
     "lat": -7.3199125,
     "lng": 109.2419531,
     "ringkasan": "Salah satu tujuan jalur jelajah curug di Desa Karangsalam bersama Sendang Bidadari dan Kedung Ila.",
-    "sumber": "https://dolanbanyumas.banyumaskab.go.id/desa_wisata/detail?o=karangsalam"
+    "sumber": "https://dolanbanyumas.banyumaskab.go.id/desa_wisata/detail?o=karangsalam",
+    "image": "/images/wisata/curug-telu.webp",
+    "imageAlt": "Tiga aliran Curug Telu, dokumentasi penelitian 2026",
+    "photoAuthor": "Lulu Mega Julianti dan Lilik Kartika Sari",
+    "photoLicense": "4.0",
+    "photoSource": "https://ejournal3.undip.ac.id/index.php/maquares/article/view/56947"
   }
 ]

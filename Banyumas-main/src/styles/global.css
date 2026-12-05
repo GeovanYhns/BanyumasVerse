@@ -80,3 +80,36 @@
   }
 }
 
+
+body[data-page="kuis"] :is(#quiz-question,#tebak-kata-prompt) {font-family:var(--font-sans);font-weight:750;letter-spacing:-.035em;}
+body[data-page="kuis"] #quiz-active-panel {border-color:#b7cdbd;border-top:5px solid #256345;}
+:is(#quiz-options,#tebak-options) button {min-height:62px;background:#edf5ec;color:#193e2c;border:1px solid #adccb2;font-weight:650;}
+:is(#quiz-options,#tebak-options) button:enabled:hover {background:#dbeedb;border-color:#45805b;}
+:is(#quiz-options,#tebak-options) button[data-result="correct"] {background:#196143;color:#fff;}
+:is(#quiz-options,#tebak-options) button[data-result="wrong"] {background:#f8e8e1;color:#692f20;border-color:#b47967;}
+:is(#quiz-options,#tebak-options) button[data-result="other"] {background:#f2f4f1;color:#546458;}
+@media (prefers-reduced-motion:no-preference) {
+  :is(#quiz-options,#tebak-options) button {animation:answer-enter .25s ease-out both;transition:background-color .16s,border-color .16s,translate .16s;}
+  :is(#quiz-options,#tebak-options) button:nth-child(even) {animation-delay:.035s;}
+  :is(#quiz-options,#tebak-options) button:enabled:hover {translate:0 -2px;}
+  @keyframes answer-enter {from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+
+/* Solid accents identify each destination, including its actions and active navigation. */
+@media screen {
+  body[data-page="budaya"] {--accent:#813e60;}
+  body[data-page="kuliner"] {--accent:#934720;}
+  body[data-page="wisata"] {--accent:#176274;}
+  body[data-page="jelajah"] {--accent:#255b3f;}
+  body[data-page="kamus"] {--accent:#5d477b;}
+  body[data-page="kuis"] {--accent:#2a6152;}
+  body[data-page="referensi"] {--accent:#40577a;}
+  body[data-page="khas-banyumas"] {--accent:#78432d;}
+  body[data-page] {--color-primary:var(--accent);}
+  body[data-page] main h1.text-primary, body[data-page] main h1.text-secondary {color:var(--accent);}
+  body[data-page="jelajah"] .duration-btn[aria-pressed="true"] {box-shadow:0 1px 4px #12352424;}
+  @media(prefers-reduced-motion:no-preference){
+    #day-slots-container > * {animation:agenda-in .24s ease-out;}
+    @keyframes agenda-in {from {opacity:.75;translate:0 4px;} to {opacity:1;translate:0 0;}}
+  }
+}

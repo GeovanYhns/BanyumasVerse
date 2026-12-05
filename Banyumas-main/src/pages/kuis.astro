@@ -6,32 +6,29 @@ import HallOfFame from '../components/HallOfFame.astro';
 ---
 
 <Layout
-  title="Kuis Kamus & Budaya Banyumas – Ngapak Bae"
+  title="Kuis Kamus dan Budaya Banyumas – Ngapak Bae"
   description="Pilih Kuis Kamus Ngapak atau Kuis Budaya Banyumasan, kumpulkan skor terbaikmu, dan masuk ke Hall of Fame."
 >
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-    <div class="mx-auto max-w-3xl text-center">
-      <h1 class="font-display text-3xl font-bold text-primary sm:text-5xl">
-        Arena Kuis Ngapak Bae
-      </h1>
-      <p class="mt-4 text-base leading-relaxed text-river-stone sm:text-lg">
-        Seberapa kenal rika dengan Banyumas? Masukkan nama akunmu, pilih mode kuis di bawah ini,
-        dan catat skormu di Hall of Fame!
-      </p>
+  <section class="quiz-page mx-auto max-w-3xl px-4 py-8 sm:py-12">
+    <div class="quiz-heading"><h1>Kuis Banyumas</h1>
+      <p>Pilih jawaban yang menurutmu tepat.</p></div>
+    <div class="quiz-tabs" role="tablist" aria-label="Jenis kuis">
+      <button id="tab-kuis-budaya" type="button" role="tab" aria-selected="true" aria-controls="panel-kuis-budaya">Budaya</button>
+      <button id="tab-kuis-kamus" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-kuis-kamus">Tebak kata</button>
     </div>
-
-    <!-- Account Name Input Bar -->
-    <div class="mx-auto mt-8 max-w-2xl rounded-2xl border border-sandstone bg-surface p-4 sm:p-5">
+    <div id="panel-kuis-budaya" role="tabpanel" aria-labelledby="tab-kuis-budaya"><QuizEngine /></div>
+    <div id="panel-kuis-kamus" role="tabpanel" aria-labelledby="tab-kuis-kamus" class="hidden"><TebakKataGame /></div>
+    <details class="quiz-extra"><summary>Nama pemain dan peringkat</summary>
       <form id="quiz-account-form" class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div class="flex-1">
           <label for="quiz-account-input" class="block text-xs font-semibold tracking-wide text-river-stone uppercase">
-            Nama Akun Pemain (untuk Hall of Fame)
+            Nama pemain
           </label>
           <input
             id="quiz-account-input"
             type="text"
             maxlength="30"
-            placeholder="Ketik namamu (misal: Budi Purwokerto)..."
+            placeholder="Nama panggilan"
             class="mt-1.5 min-h-[44px] w-full rounded-xl border border-sandstone bg-rice-paper px-4 py-2 text-sm text-charcoal placeholder:text-river-stone/70 focus:border-primary focus:outline-none"
           />
         </div>
@@ -39,70 +36,28 @@ import HallOfFame from '../components/HallOfFame.astro';
           type="submit"
           class="min-h-[44px] shrink-0 self-end rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-surface transition-colors hover:bg-primary-light cursor-pointer"
         >
-          Simpan Akun
+          Simpan
         </button>
       </form>
       <p id="quiz-account-status" class="mt-2 text-xs text-river-stone">
         Skor otomatis tersimpan ke akun yang sedang aktif.
       </p>
-    </div>
-
-    <!-- 2 Quiz Mode Selector -->
-    <div class="mx-auto mt-8 grid max-w-3xl gap-4 sm:grid-cols-2" role="tablist" aria-label="Pilih jenis kuis">
-      <button
-        type="button"
-        id="tab-kuis-kamus"
-        role="tab"
-        aria-selected="true"
-        aria-controls="panel-kuis-kamus"
-        class="quiz-mode-card flex flex-col items-start rounded-2xl border-2 border-primary bg-primary p-5 text-left text-surface shadow-md transition-all cursor-pointer"
-      >
-        <span class="rounded-full bg-surface/15 px-3 py-1 text-[11px] font-bold tracking-wider uppercase">
-          Mode 1
-        </span>
-        <h2 class="mt-3 font-display text-xl font-bold sm:text-2xl">
-          Kuis Kamus Ngapak
-        </h2>
-        <p class="mt-1.5 text-sm text-sandstone/90">
-          Tebak arti kosakata dialek Banyumasan dan kejar rekor streak beruntun.
-        </p>
-      </button>
-
-      <button
-        type="button"
-        id="tab-kuis-budaya"
-        role="tab"
-        aria-selected="false"
-        aria-controls="panel-kuis-budaya"
-        class="quiz-mode-card flex flex-col items-start rounded-2xl border-2 border-sandstone bg-surface p-5 text-left text-charcoal transition-all hover:border-primary/50 cursor-pointer"
-      >
-        <span class="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold tracking-wider text-primary uppercase">
-          Mode 2
-        </span>
-        <h2 class="mt-3 font-display text-xl font-bold text-primary sm:text-2xl">
-          Kuis Budaya Banyumas
-        </h2>
-        <p class="mt-1.5 text-sm text-river-stone">
-          Jawab 10 pertanyaan sejarah Kadipaten Banyumas, kesenian, kuliner, dan wisata.
-        </p>
-      </button>
-    </div>
-
-    <!-- Quiz Panels -->
-    <div class="mx-auto mt-8 max-w-4xl">
-      <div id="panel-kuis-kamus" role="tabpanel" aria-labelledby="tab-kuis-kamus">
-        <TebakKataGame />
-      </div>
-
-      <div id="panel-kuis-budaya" role="tabpanel" aria-labelledby="tab-kuis-budaya" class="hidden">
-        <QuizEngine />
-      </div>
-    </div>
-
-    <!-- Hall of Fame -->
-    <HallOfFame />
+      <HallOfFame />
+    </details>
   </section>
 </Layout>
+
+<style>
+  .quiz-heading {text-align:center;}
+  .quiz-heading h1 {font:800 clamp(2.1rem,5vw,3.2rem)/1.08 var(--font-sans);color:#163e30;letter-spacing:-.045em;}
+  .quiz-heading p {margin:.65rem 0;color:#486455;}
+  .quiz-tabs {display:flex;background:#dbe9dd;padding:4px;border-radius:2rem;width:fit-content;margin:1.25rem auto;}
+  .quiz-tabs button {padding:.55rem 1.35rem;min-height:44px;border-radius:2rem;cursor:pointer;font-weight:700;color:#284638;}
+  .quiz-tabs [aria-selected=true] {background:#174c38;color:white;}
+  .quiz-extra {margin:1rem auto;background:white;padding:1rem 1.25rem;border:1px solid #ccddcf;border-radius:1rem;}
+  .quiz-extra summary {cursor:pointer;font-weight:700;color:#26573c;}
+  .quiz-extra form {margin-top:1rem;}
+</style>
 
 <script>
   const ACCOUNT_KEY = 'ngapak_active_account_v1';
@@ -148,40 +103,17 @@ import HallOfFame from '../components/HallOfFame.astro';
     panelKamus?.classList.toggle('hidden', !isKamus);
     panelBudaya?.classList.toggle('hidden', isKamus);
 
-    if (tabKamus && tabBudaya) {
-      if (isKamus) {
-        tabKamus.className =
-          'quiz-mode-card flex flex-col items-start rounded-2xl border-2 border-primary bg-primary p-5 text-left text-surface shadow-md transition-all cursor-pointer';
-        tabKamus.querySelector('span')!.className =
-          'rounded-full bg-surface/15 px-3 py-1 text-[11px] font-bold tracking-wider uppercase';
-        tabKamus.querySelector('h2')!.className = 'mt-3 font-display text-xl font-bold sm:text-2xl';
-        tabKamus.querySelector('p')!.className = 'mt-1.5 text-sm text-sandstone/90';
-
-        tabBudaya.className =
-          'quiz-mode-card flex flex-col items-start rounded-2xl border-2 border-sandstone bg-surface p-5 text-left text-charcoal transition-all hover:border-primary/50 cursor-pointer';
-        tabBudaya.querySelector('span')!.className =
-          'rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold tracking-wider text-primary uppercase';
-        tabBudaya.querySelector('h2')!.className =
-          'mt-3 font-display text-xl font-bold text-primary sm:text-2xl';
-        tabBudaya.querySelector('p')!.className = 'mt-1.5 text-sm text-river-stone';
-      } else {
-        tabBudaya.className =
-          'quiz-mode-card flex flex-col items-start rounded-2xl border-2 border-primary bg-primary p-5 text-left text-surface shadow-md transition-all cursor-pointer';
-        tabBudaya.querySelector('span')!.className =
-          'rounded-full bg-surface/15 px-3 py-1 text-[11px] font-bold tracking-wider uppercase';
-        tabBudaya.querySelector('h2')!.className = 'mt-3 font-display text-xl font-bold sm:text-2xl';
-        tabBudaya.querySelector('p')!.className = 'mt-1.5 text-sm text-sandstone/90';
-
-        tabKamus.className =
-          'quiz-mode-card flex flex-col items-start rounded-2xl border-2 border-sandstone bg-surface p-5 text-left text-charcoal transition-all hover:border-primary/50 cursor-pointer';
-        tabKamus.querySelector('span')!.className =
-          'rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold tracking-wider text-primary uppercase';
-        tabKamus.querySelector('h2')!.className =
-          'mt-3 font-display text-xl font-bold text-primary sm:text-2xl';
-        tabKamus.querySelector('p')!.className = 'mt-1.5 text-sm text-river-stone';
-      }
-    }
+    tabKamus?.setAttribute('tabindex', isKamus ? '0' : '-1');
+    tabBudaya?.setAttribute('tabindex', isKamus ? '-1' : '0');
   }
+
+  document.querySelector('.quiz-tabs')?.addEventListener('keydown', (event) => {
+    if (!(event instanceof KeyboardEvent) || !['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const kamus = event.key === 'End' || (event.key !== 'Home' && event.target === tabBudaya);
+    switchQuizTab(kamus ? 'kamus' : 'budaya');
+    (kamus ? tabKamus : tabBudaya)?.focus();
+  });
 
   tabKamus?.addEventListener('click', () => switchQuizTab('kamus'));
   tabBudaya?.addEventListener('click', () => switchQuizTab('budaya'));

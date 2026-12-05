@@ -97,100 +97,19 @@ const {
           });
         }
 
-        // 2. Cinematic Scroll-Motion (ala magangdiskominfo.my.id):
-        //    Each heading, paragraph, card, and block glides in ("mendekat") when in view
-        //    and fades/scales away directionally (exit-top / exit-bottom) when scrolled past.
-        const motionCss = `
-          .sm-item {
-            will-change: transform, opacity;
-            opacity: 0;
-            transform: translateY(32px) scale(0.95);
-            transition:
-              opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-          }
-          .sm-item.is-visible {
-            opacity: 1;
-            transform: translate3d(0, 0, 0) scale(1);
-          }
-          .sm-item.exit-top {
-            opacity: 0;
-            transform: scale(0.94) translateY(-26px);
-            transition: opacity 0.45s ease, transform 0.45s ease;
-          }
-          .sm-item.exit-bottom {
-            opacity: 0;
-            transform: scale(0.94) translateY(26px);
-            transition: opacity 0.45s ease, transform 0.45s ease;
-          }
-          @media (prefers-reduced-motion: reduce) {
-            .sm-item {
-              transition: none !important;
-              transform: none !important;
-              opacity: 1 !important;
+        // Reveal each section once, keeping content visible before JavaScript loads.
+        const sections = document.querySelectorAll('main > section:not(#hero-section), main > section > section');
+        const observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+              entry.target.animate([{ opacity: .85, translate: '0 7px' }, { opacity: 1, translate: '0 0' }],
+                { duration: 300, easing: 'ease-out' });
             }
           }
-        `;
-        const motionStyle = document.createElement('style');
-        motionStyle.textContent = motionCss;
-        document.head.appendChild(motionStyle);
-
-        const scrollTargets = Array.from(
-          document.querySelectorAll(
-            'main h1, main h2, main section p, main article, main .grid > a.group, main section > div.rounded-2xl, main section > div.rounded-3xl, main #kamus-book-wrapper, main #hall-of-fame-section, main .kamus-spotlight-header, main #alur-perjalanan .journey-trail'
-          )
-        ).filter((el) => {
-          const htmlEl = el as HTMLElement;
-          return (
-            htmlEl.offsetParent !== null &&
-            !el.matches('#hero-3d-title, #budaya-modal *, #quiz-result-panel *, #quiz-question') &&
-            !el.closest('#hero-section') &&
-            !el.closest('#journey-track') &&
-            !el.parentElement?.closest('article') &&
-            !el.parentElement?.closest('#kamus-book-wrapper') &&
-            !el.parentElement?.closest('#hall-of-fame-section') &&
-            !el.parentElement?.closest('.kamus-spotlight-header')
-          );
         });
-
-        scrollTargets.forEach((el, idx) => {
-          const htmlEl = el as HTMLElement;
-          htmlEl.classList.add('sm-item');
-          // Subtle stagger for sibling cards in grids
-          if (el.matches('article, .grid > a.group')) {
-            htmlEl.style.transitionDelay = `${(idx % 3) * 80}ms`;
-          }
-        });
-
-        const scrollObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              const el = entry.target;
-              const rect = entry.boundingClientRect;
-
-              if (entry.isIntersecting) {
-                el.classList.add('is-visible');
-                el.classList.remove('exit-top', 'exit-bottom');
-              } else {
-                el.classList.remove('is-visible');
-                if (rect.top < 0) {
-                  el.classList.add('exit-top');
-                  el.classList.remove('exit-bottom');
-                } else {
-                  el.classList.add('exit-bottom');
-                  el.classList.remove('exit-top');
-                }
-              }
-            });
-          },
-          {
-            root: null,
-            threshold: 0.08,
-            rootMargin: '-3% 0px -3% 0px',
-          }
-        );
-
-        scrollTargets.forEach((el) => scrollObserver.observe(el));
+        sections.forEach(section => observer.observe(section));
 
         // 3. Motion: Tactile hover & press micro-interactions
         const hoverCards = document.querySelectorAll('main article.group, main a.group');

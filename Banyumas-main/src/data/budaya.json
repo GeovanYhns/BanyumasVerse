@@ -3,7 +3,7 @@
     "id": "ngapak",
     "slug": "bahasa-banyumasan-ngapak",
     "nama": "Bahasa Banyumasan (Dialek Ngapak)",
-    "kategori": "Bahasa & Identitas",
+    "kategori": "Bahasa dan Identitas",
     "statusWarisan": "Identitas Linguistik Daerah",
     "ringkasan": "Dialek bahasa Jawa yang blak-blakan, hangat, dan egaliter dengan pelafalan vokal 'a' tetap serta konsonan akhir yang tegas.",
     "deskripsi": "Bahasa Banyumasan atau yang akrab disebut Ngapak merupakan varian bahasa Jawa tertua yang masih mempertahankan bunyi vokal 'a' (bukan 'o' seperti dialek Mataraman) serta penekanan konsonan akhir seperti 'k', 'g', dan 'd'. Lebih dari sekadar cara bicara, Ngapak mencerminkan watak cablaka—sikap jujur, apa adanya, dan hangat tanpa sekat kasta yang kaku.",
@@ -15,7 +15,7 @@
     "image": "/images/budaya/bahasa-ngapak.webp",
     "imageAlt": "Ilustrasi tipografi dan percakapan sehari-hari dialek Ngapak Banyumas",
     "imageCredit": "Ilustrasi Editorial AI (Ngapak Bae)",
-    "sumber": "Balai Bahasa Provinsi Jawa Tengah & Dinporabudpar Kabupaten Banyumas"
+    "sumber": "Balai Bahasa Provinsi Jawa Tengah dan Dinporabudpar Kabupaten Banyumas"
   },
   {
     "id": "ebeg",
@@ -33,7 +33,7 @@
     "image": "/images/budaya/ebeg-banyumasan.webp",
     "imageAlt": "Pertunjukan seni tari tradisional Ebeg Banyumasan dengan kuda kepang",
     "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)",
-    "sumber": "Dinporabudpar Kabupaten Banyumas & Kemendikbudristek (WBTb)"
+    "sumber": "Dinporabudpar Kabupaten Banyumas dan Kemendikbudristek (WBTb)"
   },
   {
     "id": "lengger",
@@ -51,7 +51,7 @@
     "image": "/images/budaya/lengger-banyumasan.webp",
     "imageAlt": "Penari Lengger Banyumasan dalam balutan busana tradisional",
     "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)",
-    "sumber": "Dinporabudpar Kabupaten Banyumas & Kemendikbudristek (WBTb)"
+    "sumber": "Dinporabudpar Kabupaten Banyumas dan Kemendikbudristek (WBTb)"
   },
   {
     "id": "calung",
@@ -93,7 +93,7 @@
     "id": "begalan",
     "slug": "begalan-banyumas",
     "nama": "Begalan",
-    "kategori": "Tradisi & Adat",
+    "kategori": "Tradisi dan Adat",
     "statusWarisan": "Warisan Budaya Takbenda (WBTb) Indonesia",
     "ringkasan": "Seni tutur jenaka dalam upacara pernikahan adat Banyumas yang sarat nasihat rumah tangga.",
     "deskripsi": "Begalan merupakan tradisi adat pernikahan khas Banyumas yang umumnya digelar saat menikahkan anak sulung atau bungsu. Dua orang penampil—pembawa pikulan perabot dapur (brenong kepang) dan sang 'pembegal'—beradu dialog jenaka menggunakan bahasa Banyumasan. Setiap perkakas dapur seperti ilir, kukusan, centhong, hingga muthu dimaknai sebagai simbol filosofis dalam mengarungi bahtera rumah tangga, sebelum akhirnya diperebutkan tamu sebagai simbol berkah.",
@@ -105,13 +105,13 @@
     "image": "/images/budaya/begalan-banyumas.webp",
     "imageAlt": "Prosesi adat Begalan dengan pikulan perabot dapur tradisional",
     "imageCredit": "Ilustrasi Editorial AI (Ngapak Bae)",
-    "sumber": "Dinporabudpar Kabupaten Banyumas & Kemendikbudristek (WBTb)"
+    "sumber": "Dinporabudpar Kabupaten Banyumas dan Kemendikbudristek (WBTb)"
   },
   {
     "id": "batik-banyumasan",
     "slug": "batik-banyumasan",
     "nama": "Batik Banyumasan",
-    "kategori": "Kriya & Wastra",
+    "kategori": "Kriya dan Wastra",
     "statusWarisan": "Kriya Unggulan Daerah",
     "ringkasan": "Batik pedalaman dengan warna sogan tua-kuning keemasan yang tegas serta motif kerakyatan seperti Lumbon dan Jonasan.",
     "deskripsi": "Batik Banyumasan berkembang kuat di kawasan Kota Lama Banyumas (Sokaraja dan Kecamatan Banyumas). Ciri khasnya terletak pada pewarnaan kedua sisi kain (tembus) dengan dominasi cokelat tanah, hitam pekat, dan kuning keemasan. Motifnya banyak terinspirasi dari alam sekitar Sungai Serayu dan kehidupan sehari-hari, seperti motif Lumbon (daun talas), Jahe Srimpang, Sekar Jagad Banyumasan, hingga Babon Angrem.",
@@ -123,12 +123,12 @@
     "image": "/images/budaya/batik-banyumasan.webp",
     "imageAlt": "Kain Batik Banyumasan bermotif tradisional bernuansa sogan dan emas",
     "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)",
-    "sumber": "Pemkab Banyumas & Sentra Batik Kota Lama Banyumas"
+    "sumber": "Pemkab Banyumas dan Sentra Batik Kota Lama Banyumas"
   },
   {
     "id": "sejarah-banyumas",
     "slug": "sejarah-singkat-banyumas",
-    "nama": "Sejarah Singkat Banyumas & Kota Lama",
+    "nama": "Sejarah Singkat Banyumas dan Kota Lama",
     "kategori": "Sejarah",
     "statusWarisan": "Kawasan Cagar Budaya",
     "ringkasan": "Berawal dari Kadipaten Wirasaba hingga berdirinya Kabupaten Banyumas oleh Raden Joko Kaiman pada 22 Februari 1571.",

@@ -8,18 +8,11 @@ import kamusData from '../data/kamus.json';
   data-kamus={JSON.stringify(kamusData)}
 >
   <div class="flex flex-wrap items-center justify-between gap-4 border-b border-primary-light/40 pb-5">
-    <div>
-      <h2 class="font-display text-2xl font-bold text-surface sm:text-3xl">
-        Mini-Game: Tebak Arti Kata Ngapak
-      </h2>
-      <p class="mt-1 text-sm text-sandstone/90">
-        Uji instingmu! Pilih arti Bahasa Indonesia yang paling tepat.
-      </p>
-    </div>
+    <h2 class="text-lg font-bold">Tebak kata Ngapak</h2>
 
     <div class="flex items-center gap-4">
       <div class="rounded-xl bg-primary-dark px-4 py-2 text-center">
-        <span class="block text-[11px] font-semibold tracking-wide text-tertiary uppercase">Streak</span>
+        <span class="block text-[11px] font-semibold tracking-wide text-tertiary uppercase">Beruntun</span>
         <span id="tebak-streak" class="font-display text-2xl font-bold text-surface">0</span>
       </div>
       <div class="rounded-xl bg-primary-dark px-4 py-2 text-center">
@@ -45,7 +38,7 @@ import kamusData from '../data/kamus.json';
     </div>
 
     <div id="tebak-feedback" class="mt-5 hidden rounded-xl bg-primary-dark p-4 text-sm">
-      <p id="tebak-feedback-title" class="font-bold"></p>
+      <p id="tebak-feedback-title" role="status" class="font-bold"></p>
       <p id="tebak-feedback-example" class="mt-1 text-sandstone/90"></p>
       <button
         id="tebak-next-btn"
@@ -140,6 +133,7 @@ import kamusData from '../data/kamus.json';
         Array.from(optionsEl.children).forEach((child) => {
           const b = child as HTMLButtonElement;
           b.disabled = true;
+          b.dataset.result = b.textContent === currentEntry?.arti ? 'correct' : b === clickedBtn ? 'wrong' : 'other';
           b.classList.remove('hover:bg-surface/20', 'cursor-pointer');
           if (b.textContent === currentEntry?.arti) {
             b.classList.remove('bg-surface/10', 'border-rice-paper/20');

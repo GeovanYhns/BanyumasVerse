@@ -86,7 +86,7 @@ const catalogItems = [
     <aside class="no-print min-w-0 lg:col-span-4">
       <div class="sticky top-24 rounded-2xl border border-sandstone bg-surface p-4 sm:p-6">
         <h2 class="font-display text-xl font-bold text-charcoal">
-          Tambah Destinasi & Kuliner
+          Tambah Destinasi dan Kuliner
         </h2>
         <p class="mt-1 text-xs text-river-stone">
           Pilih tujuan lalu masukkan ke hari yang diinginkan.
@@ -133,7 +133,7 @@ const catalogItems = [
                   data-tipe={c.tipe}
                   data-lokasi={c.lokasi}
                   data-durasi={c.durasiJam}
-                  aria-label={`Tambah ${c.nama} ke itinerary`}
+                  aria-label={`Tambah ${c.nama} ke Jelajah`}
                 >
                   <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -241,7 +241,7 @@ const catalogItems = [
       if (dayItems.length === 0) {
         itemsHtml = `
           <div class="mt-4 rounded-xl border border-dashed border-sandstone bg-rice-paper p-6 text-center text-sm text-river-stone">
-            Belum ada agenda di Hari ${day}. Tambahkan destinasi dari daftar destinasi atau dari halaman Wisata & Kuliner.
+            Belum ada agenda di Hari ${day}. Tambahkan destinasi dari daftar destinasi atau dari halaman Wisata dan Kuliner.
           </div>
         `;
       } else {
@@ -326,7 +326,7 @@ const catalogItems = [
         state.items = state.items.filter((i) => !(i.id === id && i.tipe === tipe));
         saveState();
         render();
-        showToast('Agenda dihapus dari itinerary.', 'info');
+        showToast('Agenda dihapus dari Jelajah.', 'info');
       });
     });
   }
@@ -354,7 +354,7 @@ const catalogItems = [
       const day = parseInt(quickAddDaySelect?.value || '1', 10);
 
       if (state.items.some((i) => i.id === id && i.tipe === tipe)) {
-        showToast(`${nama} sudah ada di itinerary.`, 'info');
+        showToast(`${nama} sudah ada di Jelajah.`, 'info');
         return;
       }
 
@@ -369,9 +369,9 @@ const catalogItems = [
     state = {
       duration: 2,
       items: [
-        { id: 'lokawisata-baturraden', nama: 'Lokawisata Baturraden & Pancuran Pitu', tipe: 'wisata', lokasi: 'Lereng Gunung Slamet', day: 1, durasiJam: 3 },
+        { id: 'lokawisata-baturraden', nama: 'Lokawisata Baturraden dan Pancuran Pitu', tipe: 'wisata', lokasi: 'Lereng Gunung Slamet', day: 1, durasiJam: 3 },
         { id: 'telaga-sunyi', nama: 'Telaga Sunyi', tipe: 'wisata', lokasi: 'Baturraden', day: 1, durasiJam: 1.5 },
-        { id: 'mendoan', nama: 'Tempe Mendoan', tipe: 'kuliner', lokasi: 'Seluruh Banyumas & Purwokerto', day: 1, durasiJam: 1 },
+        { id: 'mendoan', nama: 'Tempe Mendoan', tipe: 'kuliner', lokasi: 'Seluruh Banyumas dan Purwokerto', day: 1, durasiJam: 1 },
         { id: 'museum-bri', nama: 'Museum BRI Purwokerto', tipe: 'wisata', lokasi: 'Purwokerto', day: 2, durasiJam: 1.5 },
         { id: 'soto-sokaraja', nama: 'Soto Sokaraja (Sroto)', tipe: 'kuliner', lokasi: 'Kecamatan Sokaraja, Banyumas', day: 2, durasiJam: 1 },
         { id: 'kota-lama-banyumas', nama: 'Kawasan Kota Lama Banyumas', tipe: 'wisata', lokasi: 'Kota Lama Banyumas', day: 2, durasiJam: 2.5 },
@@ -384,7 +384,7 @@ const catalogItems = [
 
   document.getElementById('copy-itinerary-btn')?.addEventListener('click', async () => {
     if (state.items.length === 0) {
-      showToast('Itinerary masih kosong.', 'info');
+      showToast('Jelajah masih kosong.', 'info');
       return;
     }
 
@@ -404,7 +404,7 @@ const catalogItems = [
 
     try {
       await navigator.clipboard.writeText(text);
-      showToast('Ringkasan itinerary disalin ke clipboard!', 'success');
+      showToast('Ringkasan Jelajah disalin ke clipboard!', 'success');
     } catch {
       showToast('Gagal menyalin teks otomatis.', 'info');
     }
@@ -418,7 +418,7 @@ const catalogItems = [
     state = { duration: state.duration, items: [] };
     saveState();
     render();
-    showToast('Itinerary dikosongkan.', 'info');
+    showToast('Jelajah dikosongkan.', 'info');
   });
 
   render();

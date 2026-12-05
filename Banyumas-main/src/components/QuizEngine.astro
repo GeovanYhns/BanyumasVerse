@@ -36,13 +36,13 @@ import kuisData from '../data/kuis.json';
     </h2>
 
     <!-- Options -->
-    <div id="quiz-options" class="mt-6 space-y-3">
+    <div id="quiz-options" class="mt-6 grid gap-3 sm:grid-cols-2">
       <!-- Populated dynamically -->
     </div>
 
     <!-- Immediate Feedback -->
     <div id="quiz-feedback" class="mt-6 hidden rounded-xl border p-5">
-      <p id="quiz-feedback-status" class="text-sm font-bold"></p>
+      <p id="quiz-feedback-status" role="status" class="text-sm font-bold"></p>
       <p id="quiz-feedback-explanation" class="mt-1.5 text-sm leading-relaxed text-charcoal/90"></p>
       <div class="mt-5 flex justify-end">
         <button
@@ -197,6 +197,7 @@ import kuisData from '../data/kuis.json';
         Array.from(optionsEl.children).forEach((child, idx) => {
           const b = child as HTMLButtonElement;
           b.disabled = true;
+          b.dataset.result = idx === q.jawabanBenar ? 'correct' : idx === selectedIdx ? 'wrong' : 'other';
           b.classList.remove('hover:border-primary', 'hover:bg-primary/5', 'cursor-pointer');
 
           if (idx === q.jawabanBenar) {
@@ -217,7 +218,7 @@ import kuisData from '../data/kuis.json';
           feedbackStatus.className = 'text-sm font-bold text-primary';
         } else {
           feedbackEl.classList.add('border-secondary/40', 'bg-secondary/5');
-          feedbackStatus.textContent = 'Kurang tepat, lur!';
+          feedbackStatus.textContent = 'Kurang tepat. Jawabannya ' + q.pilihan[q.jawabanBenar] + '.';
           feedbackStatus.className = 'text-sm font-bold text-secondary';
         }
         feedbackExplanation.textContent = q.penjelasan;
@@ -252,7 +253,7 @@ import kuisData from '../data/kuis.json';
         } else {
           resultTitle.textContent = 'Ayo Dolan Meng Banyumas!';
           resultSubtitle.textContent =
-            'Ini tanda rika perlu mampir langsung ke lereng Slamet sampai Kota Lama, atau baca-baca lagi halaman Kuliner & Budaya.';
+            'Ini tanda rika perlu mampir langsung ke lereng Slamet sampai Kota Lama, atau baca-baca lagi halaman Kuliner dan Budaya.';
         }
       }
     }

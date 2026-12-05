@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'static',
+  redirects: { '/itinerary': '/jelajah' },
   vite: {
     plugins: [tailwindcss()],
   },

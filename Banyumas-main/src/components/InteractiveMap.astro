@@ -122,6 +122,7 @@ const mapPoints = [
     kategori: string;
     tipe?: 'wisata' | 'kuliner';
     sumber?: string;
+    photoAuthor?: string;
     zona?: string;
     lokasi: string;
     lat: number;
@@ -183,6 +184,12 @@ const mapPoints = [
         photo.src = p.image;
         photo.alt = p.imageAlt || p.nama;
         box.append(photo);
+        if (p.photoAuthor) {
+          const caption = document.createElement('small');
+          caption.textContent = p.imageAlt + ' ? ' + p.photoAuthor;
+          caption.style.display = 'block';
+          box.append(caption);
+        }
       }
       const detail = document.createElement('p');
       detail.textContent = p.sumber ? p.ringkasan : [p.jamBuka,p.tiket].filter(Boolean).join(' ? ');
@@ -196,7 +203,7 @@ const mapPoints = [
       if (p.tipe) {
         const add = document.createElement('button');
         add.type = 'button';
-        add.textContent = 'Tambah ke Itinerary';
+        add.textContent = 'Tambah ke Jelajah';
         add.addEventListener('click', () => window.dispatchEvent(new CustomEvent('ngapak:add-itinerary', {
           detail: { id:p.id, nama:p.nama, tipe:p.tipe, lokasi:p.zona, durasiJam:p.durasiJam }
         })));

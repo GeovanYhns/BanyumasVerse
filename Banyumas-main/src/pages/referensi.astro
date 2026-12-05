@@ -4,6 +4,8 @@ import budayaData from '../data/budaya.json';
 import kulinerData from '../data/kuliner.json';
 import wisataData from '../data/wisata.json';
 
+import lokasiPeta from '../data/lokasi-peta.json';
+
 const photoCredits = [
   ...budayaData.map((b) => ({
     kategori: 'Budaya',
@@ -57,22 +59,22 @@ const techCredits = [
   { nama: 'Astro', peran: 'Static Site Generator (SSG) untuk performa web cepat', lisensi: 'MIT License' },
   { nama: 'Tailwind CSS v4', peran: 'Utility-first styling dengan design token kustom', lisensi: 'MIT License' },
   { nama: 'Leaflet.js', peran: 'Peta wisata', lisensi: 'BSD-2-Clause' },
-  { nama: 'GSAP & ScrollTrigger', peran: 'Animasi tipografi judul per kata saat scroll', lisensi: 'Standard GSAP License' },
+  { nama: 'GSAP dan ScrollTrigger', peran: 'Animasi tipografi judul per kata saat scroll', lisensi: 'Standard GSAP License' },
   { nama: 'Motion (motion.dev)', peran: 'Animasi masuk (inView) dan mikrointeraksi hover/press', lisensi: 'MIT License' },
   { nama: 'Lenis', peran: 'Smooth scroll halus yang tersinkronisasi dengan ScrollTrigger', lisensi: 'MIT License' },
   { nama: 'OpenStreetMap', peran: 'Penyedia data tiles peta terbuka tanpa API key', lisensi: 'ODbL' },
-  { nama: 'Google Fonts', peran: 'Tipografi Playfair Display & Plus Jakarta Sans', lisensi: 'SIL Open Font License' },
+  { nama: 'Google Fonts', peran: 'Tipografi Playfair Display dan Plus Jakarta Sans', lisensi: 'SIL Open Font License' },
 ];
 ---
 
 <Layout
-  title="Referensi, Kredit Aset & Transparansi AI – Ngapak Bae"
+  title="Referensi, Kredit Aset dan Transparansi AI – Ngapak Bae"
   description="Daftar sumber teks resmi, kredit lisensi foto Creative Commons, pustaka open source, dan pernyataan penggunaan AI."
 >
   <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
     <div class="max-w-3xl">
       <h1 class="font-display text-3xl font-bold text-primary sm:text-5xl">
-        Referensi & Kredit Karya
+        Referensi dan Kredit Karya
       </h1>
       <p class="mt-4 text-base leading-relaxed text-river-stone sm:text-lg">
         Halaman ini disusun sebagai bentuk kepatuhan terhadap etika penulisan, hak cipta aset
@@ -83,7 +85,7 @@ const techCredits = [
     <!-- 1. Sumber Pustaka & Data Daerah -->
     <section class="mt-12">
       <h2 class="font-display text-2xl font-bold text-charcoal">
-        1. Sumber Pustaka & Informasi Resmi
+        1. Sumber Pustaka dan Informasi Resmi
       </h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         {
@@ -108,20 +110,24 @@ const techCredits = [
     <!-- 2. Atribusi Foto & Media -->
     <section class="mt-12">
       <h2 class="font-display text-2xl font-bold text-charcoal">
-        2. Kredit Aset Visual & Lisensi Foto
+        2. Kredit Aset Visual dan Lisensi Foto
       </h2>
       <p class="mt-2 text-sm text-river-stone">
-        Seluruh foto yang digunakan berasal dari dokumentasi pribadi maupun sumber berlisensi terbuka
-        (Wikimedia Commons / Creative Commons).
+        Foto berikut telah dikonversi ke WebP dan dapat terpotong mengikuti bingkai. Lisensi pada setiap sumber juga berlaku untuk salinan foto tersebut.
       </p>
 
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">{lokasiPeta.map(item => <li id={'foto-' + item.id} class="scroll-mt-24 rounded-xl bg-white p-4">
+        <strong>{item.imageAlt}</strong><p>{item.photoAuthor}</p>
+        <a class="underline" href={item.photoSource}>Sumber asli</a> ? <a class="underline" href={'https://creativecommons.org/licenses/by-sa/' + item.photoLicense + '/'}>CC BY-SA {item.photoLicense}</a>
+      </li>)}</ul>
+      <p class="mt-5 text-sm">Kredit katalog lama di bawah mengikuti catatan proyek. Sebagian belum memiliki tautan berkas asli.</p>
       <div class="mt-4 overflow-x-auto rounded-2xl border border-sandstone bg-surface">
         <table class="w-full text-left text-sm">
           <thead class="border-b border-sandstone bg-rice-paper text-xs font-bold tracking-wider text-charcoal uppercase">
             <tr>
               <th class="px-5 py-3.5">Kategori</th>
               <th class="px-5 py-3.5">Judul Konten</th>
-              <th class="px-5 py-3.5">Sumber & Lisensi</th>
+              <th class="px-5 py-3.5">Sumber dan Lisensi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-sandstone/70">
@@ -142,7 +148,7 @@ const techCredits = [
     <!-- 3. Pustaka & Teknologi -->
     <section class="mt-12">
       <h2 class="font-display text-2xl font-bold text-charcoal">
-        3. Pustaka Kode & Layanan Terbuka
+        3. Pustaka Kode dan Layanan Terbuka
       </h2>
       <div class="mt-4 overflow-x-auto rounded-2xl border border-sandstone bg-surface">
         <table class="w-full text-left text-sm">
@@ -179,7 +185,7 @@ const techCredits = [
         dalam:
       </p>
       <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-sandstone/90">
-        <li>Penyusunan kerangka dokumen perencanaan teknis (PRD & task breakdown).</li>
+        <li>Penyusunan kerangka dokumen perencanaan teknis (PRD dan task breakdown).</li>
         <li>Bantuan penulisan kerangka awal komponen Astro, styling Tailwind CSS, dan validasi struktur data JSON.</li>
         <li>Penyuntingan tata bahasa agar tetap konsisten, santun, dan akurat.</li>
       </ul>

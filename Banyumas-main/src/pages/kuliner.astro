@@ -55,7 +55,7 @@ import kulinerData from '../data/kuliner.json';
       if (exists) {
         window.dispatchEvent(
           new CustomEvent('ngapak:toast', {
-            detail: { message: `${nama} sudah ada di Itinerary rika.`, type: 'info' },
+            detail: { message: `${nama} sudah ada di Jelajah rika.`, type: 'info' },
           })
         );
         return;
@@ -74,7 +74,7 @@ import kulinerData from '../data/kuliner.json';
 
       window.dispatchEvent(
         new CustomEvent('ngapak:toast', {
-          detail: { message: `${nama} ditambahkan ke Hari 1 Itinerary!`, type: 'success' },
+          detail: { message: `${nama} ditambahkan ke Hari 1 Jelajah!`, type: 'success' },
         })
       );
     });

@@ -1,0 +1,58 @@
+---
+import eras from '../data/sejarah.json';
+---
+<section id="sejarah" class="history" aria-labelledby="history-title">
+  <div class="history-inner">
+    <h2 id="history-title">Sejarah Banyumas</h2>
+    <p class="lead">Dari Kadipaten Wirasaba hingga Kota Lama hari ini. Pilih masa untuk membaca kisahnya.</p>
+    <div class="periods" aria-label="Pilih masa" role="group" hidden>
+      {eras.map((era,i) => <button type="button" data-era={i} aria-pressed={i===0?'true':'false'} aria-controls="history-story" style={`--tone:${era.color}`}>{era.label}</button>)}
+    </div>
+    <div class="spread" style={`--tone:${eras[0].color};--shape:${eras[0].shape}`}>
+      <div class="seal" aria-hidden="true"><span>{eras[0].label}</span></div>
+      <div id="history-story" aria-live="polite">
+        {eras.map(era => <article><p class="date">{era.date}</p><h3>{era.title}</h3><p>{era.story}</p><a href={era.url}>{era.source} ↗</a></article>)}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.history {padding:clamp(3rem,7vw,6rem) 1.25rem;scroll-margin-top:6rem;}
+.history-inner {max-width:72rem;margin:auto;}
+.history h2 {font:700 clamp(2.25rem,5vw,4rem)/1.06 var(--font-display);color:#174736;letter-spacing:-.035em;}
+.lead {margin:.9rem 0 1.6rem;color:#475c50;}
+.periods {display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.periods[hidden],article[hidden] {display:none}
+.periods button {background:#fffefa;color:var(--tone);border:1px solid var(--tone);border-radius:2rem;min-height:44px;padding:.5rem 1rem;font-weight:700;cursor:pointer;}
+.periods button[aria-pressed=true] {background:var(--tone);color:white;}
+.spread {display:grid;grid-template-columns:minmax(11rem,1fr) 2fr;align-items:center;gap:clamp(1.5rem,4vw,4rem);background:#fffefa;border:1px solid #cad7cc;border-radius:1.4rem;padding:clamp(1.4rem,4vw,3.5rem);}
+.seal {display:grid;place-items:center;aspect-ratio:1;width:min(100%,14rem);justify-self:center;color:white;background:var(--tone);border-radius:var(--shape);font:italic 700 clamp(1.6rem,4vw,3.3rem)/1 var(--font-display);}
+article + article:not([hidden]) {margin-top:1.3rem;}
+.spread.ready article {margin:0;}
+.date {font-size:.85rem;font-weight:750;letter-spacing:.05em;color:var(--tone);}
+.history h3 {font:700 clamp(1.5rem,3vw,2.45rem)/1.12 var(--font-display);margin:.45rem 0 .8rem;}
+article p {line-height:1.65;max-width:65ch;}
+article a {display:inline-block;margin-top:.9rem;text-decoration:underline;text-underline-offset:.22em;color:var(--tone);font-weight:650;font-size:.85rem;}
+@media(max-width:640px){.spread{grid-template-columns:1fr;gap:1rem}.seal{width:6.7rem;justify-self:start}.periods button{padding:.35rem .8rem}}
+@media(prefers-reduced-motion:no-preference){.seal{transition:border-radius .55s ease,background-color .45s ease;}.spread.ready article{animation:era-enter .3s ease-out;}@keyframes era-enter{from{opacity:.65;translate:0 5px;}}}
+</style>
+<script>
+  import eras from '../data/sejarah.json';
+  const root=document.querySelector<HTMLElement>('#sejarah')!;
+  const controls=root.querySelector<HTMLElement>('.periods')!;
+  const spread=root.querySelector<HTMLElement>('.spread')!;
+  const buttons=[...controls.querySelectorAll('button')];
+  const panels=[...spread.querySelectorAll('article')];
+  function select(index:number) {
+    const era=eras[index];
+    spread.style.setProperty('--shape',era.shape);
+    spread.style.setProperty('--tone',era.color);
+    spread.querySelector('.seal span')!.textContent=era.label;
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    panels.forEach((panel,i)=>{panel.hidden=i!==index;});
+  }
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+  select(0);
+  controls.hidden=false;
+  spread.classList.add('ready');
+</script>
